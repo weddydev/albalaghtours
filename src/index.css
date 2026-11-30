@@ -444,6 +444,15 @@
 .h-final-item {
   will-change: transform;
 }
+/* Faded inside the zoomed window: on its own layer so the fade never invalidates (and forces a
+   re-raster of) the whole window layer — at the zoomed size that was the scroll-back flicker. */
+.h-door-glow {
+  will-change: opacity;
+}
+/* The lantern sways forever at the top: rotate it on the compositor instead of repainting it. */
+.h-lantern-rig {
+  will-change: transform;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

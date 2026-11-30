@@ -331,7 +331,8 @@ export default function Hero({ start }) {
           .to(q('.h-glow'), { opacity: 0, duration: 0.8 }, 0)
           .to(q('.h-intro'), { autoAlpha: 0, y: -40, duration: 0.7 }, 0)
           .to(q('.h-stats'), { autoAlpha: 0, duration: 0.4 }, 0)
-          .to(q('.h-door-glow'), { autoAlpha: 1, duration: 1 }, 0.3)
+          // opacity only, on its own layer (index.css): fading it must not repaint the window layer
+          .to(q('.h-door-glow'), { opacity: 1, duration: 1 }, 0.3)
           .to(q('.h-route'), { autoAlpha: 1, duration: 0.8 }, 0.3)
           .to(q('.h-route-line'), { drawSVG: '100%', duration: 6.6 }, 0.4)
           .to(q('.h-word'), { x: (i, el) => wordDir(i, el) * W * 0.62, duration: 3, ease: 'power2.in' }, 0.5)
@@ -351,10 +352,14 @@ export default function Hero({ start }) {
         lightPin(1, 3.9)
         lightPin(2, 6.9)
         // Hide covered layers with opacity, not visibility: visibility:hidden lets the browser drop
-        // their GPU tiles, and re-rasterizing the full-screen headline / 10× window in one frame
-        // was the hitch felt when scrolling back up into the hero.
+        // their GPU tiles, and re-rasterizing the full-screen headline in one frame was a hitch
+        // when scrolling back up into the hero.
         s.set(q('.h-head'), { opacity: 0 }, 3.7) // headline has left the screen
-          .set(q('.h-door-root'), { opacity: 0 }, 8.2) // the finale fully covers the door by now
+        // The window (`.h-door`) is deliberately NEVER hidden, even once the finale covers it.
+        // It is rastered once at its normal size and the zoom only stretches those tiles. Hiding it
+        // while zoomed ~6× made the browser throw its tiles away, then re-raster it at the zoomed
+        // size (thousands of tiles, hundreds of MB of GPU memory) and again at every smaller size
+        // while it shrank on the way back up: the flicker / glitching when scrolling back to the top.
         s.to({}, { duration: 1.5 }, 8.6) // hold the final frame before releasing
         // the darkness (`.h-dark`) is fully gone at 1.1 on the timeline; run the light a touch past that
         stage1Until = 1.2 / s.duration()
