@@ -498,8 +498,8 @@ const PAGES = [
         {
           id: 'europe',
           heading: 'Europe — classic tours, planned your way',
-          body: ['From Paris and the Swiss Alps to Italy and beyond — itineraries, Schengen visa guidance, flights and hotels arranged together.'],
-          list: ['Paris & the Swiss Alps', 'Schengen visa guidance', 'Flights, hotels & rail in one plan'],
+          body: ['From London and Paris to the Swiss Alps, Italy and beyond — itineraries, UK and Schengen visa guidance, flights and hotels arranged together.'],
+          list: ['London, Paris & the Swiss Alps', 'UK & Schengen visa guidance', 'Flights, hotels & rail in one plan'],
           link: { to: '/destinations', label: 'Explore all destinations' },
         },
       ],

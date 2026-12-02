@@ -1025,17 +1025,16 @@ export const destinations = [
   },
   {
     slug: 'europe',
-    rays: true, // photo with baked-in light rays
     name: 'Europe',
-    full: 'Paris, Switzerland & beyond',
+    full: 'London, Paris, Switzerland & beyond',
     region: 'Europe',
     tagline: 'Classic tours, planned your way',
-    image: '/images/destinations/europe.webp',
+    image: '/images/destinations/europe-london.webp', // client-supplied: Westminster, Big Ben & the Thames
     tone: 'night',
     icon: 'plane',
     map: [4, 4],
-    text: 'From Paris and the Swiss Alps to Italy and beyond — itineraries, Schengen visa guidance, flights and hotels arranged together.',
-    highlights: ['Paris & the Swiss Alps', 'Schengen visa guidance', 'Flights, hotels & rail in one plan'],
+    text: 'From London and Paris to the Swiss Alps, Italy and beyond — itineraries, UK and Schengen visa guidance, flights and hotels arranged together.',
+    highlights: ['London, Paris & the Swiss Alps', 'UK & Schengen visa guidance', 'Flights, hotels & rail in one plan'],
     bestFor: ['Honeymoon', 'Family holiday', 'Culture'],
     whatsapp: tripText('Europe'),
   },
