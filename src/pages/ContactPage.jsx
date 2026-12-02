@@ -19,7 +19,7 @@ export default function ContactPage() {
       <PageHero
         crumb="Contact"
         kicker="We are here to help"
-        lines={['Let’s plan', 'your journey']}
+        lines={['Let’s plan', 'your journey now']}
         intro={`Call, WhatsApp or visit us in Mehdipatnam — ${contact.person} and our team will guide you from the very first question.`}
         actions={
           <>

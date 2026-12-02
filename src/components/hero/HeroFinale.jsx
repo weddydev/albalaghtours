@@ -14,6 +14,8 @@ export function FinaleBackdrop({ className = '' }) {
         <div className="absolute inset-0 bg-[#c8963e] opacity-30 mix-blend-color" />
         <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_45%,transparent_30%,rgb(23_17_13/0.75))]" />
         <div className="absolute inset-0 bg-linear-to-b from-ink-950/70 via-ink-950/30 via-60% to-ink-900" />
+        {/* soft shade behind the headline + search bar so the copy reads over the bright sunset */}
+        <div className="absolute inset-0 bg-[radial-gradient(55%_42%_at_50%_52%,rgb(15_10_7/0.62),rgb(15_10_7/0.3)_55%,transparent_80%)]" />
       </div>
       <div className="h-bloom pointer-events-none absolute inset-0 z-[7] bg-[radial-gradient(50%_45%_at_50%_45%,rgb(255_214_140/0.4),rgb(200_150_62/0.12)_45%,transparent_75%)] lg:mix-blend-screen" />
     </>
@@ -24,8 +26,9 @@ export function FinaleBackdrop({ className = '' }) {
 export function FinaleContent({ className = '' }) {
   return (
     <div className={`h-final pointer-events-none z-[9] flex flex-col items-center justify-center px-5 text-center ${className}`}>
-      <p className="h-final-item pointer-events-auto eyebrow">{hero.finalEyebrow}</p>
-      <h2 className="h-final-item mt-5 font-display text-[clamp(2.7rem,6.2vw,5.8rem)] font-semibold leading-[0.95] text-cream-50">
+      <p className="h-final-item pointer-events-auto eyebrow [text-shadow:0_1px_10px_rgb(0_0_0/0.8)]">{hero.finalEyebrow}</p>
+      {/* drop-shadow (not text-shadow): it also works on the gold gradient line, which is background-clipped text */}
+      <h2 className="h-final-item mt-5 font-display text-[clamp(2.7rem,6.2vw,5.8rem)] font-semibold leading-[0.95] text-cream-50 drop-shadow-[0_4px_22px_rgb(0_0_0/0.7)]">
         {hero.finalTitle[0]}
         <br />
         <span className="text-grad-green pr-[0.06em]">{hero.finalTitle[1]}</span>

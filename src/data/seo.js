@@ -90,6 +90,9 @@ export function agencyNode() {
     description:
       'Travel agency in Mehdipatnam, Hyderabad for holidays worldwide, air tickets, visas, hotels, travel insurance, passport and immigration services, and Hajj & Umrah packages.',
     telephone: contact.phones.map((p) => p.href.replace('tel:', '')),
+    email: contact.email,
+    // social profiles, once the client has supplied the links
+    ...(contact.socials.some((s) => s.href) && { sameAs: contact.socials.filter((s) => s.href).map((s) => s.href) }),
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'S.No. F12, Mawin Zam Zam Plaza, Opposite Old Prince Hotel, Mehdipatnam',
@@ -105,6 +108,7 @@ export function agencyNode() {
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: contact.phones[0].href.replace('tel:', ''),
+      email: contact.email,
       contactType: 'customer service',
       areaServed: 'IN',
     },

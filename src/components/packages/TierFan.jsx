@@ -12,7 +12,7 @@ const FALLBACKS = [
 ]
 // the two cards: holidays + pilgrimage
 const CARDS = [
-  { id: 'holiday', badge: 'Tailor-made', name: 'Holidays worldwide', image: '/images/services/holiday.webp', icon: 'palm', rays: true },
+  { id: 'holiday', badge: 'Tailor-made', name: 'Holidays worldwide', image: '/images/services/holiday-santorini.webp', icon: 'palm', rays: true },
   { id: 'pilgrimage', badge: 'Hajj 2027 · Umrah', name: 'Pilgrimage programmes', image: packages.umrah.image, icon: 'globe' },
 ]
 // final fan position for each card: [xPercent, rotation, y]

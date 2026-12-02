@@ -5,6 +5,7 @@ import { contact, waLink } from '../../data/content'
 import { ArchFrame } from '../ui/Ornaments'
 import Photo from '../ui/Photo'
 import Icon from '../ui/Icon'
+import BrandSeal from '../ui/BrandSeal'
 
 const FALLBACK = 'radial-gradient(90% 70% at 50% 30%, #6b4a2a 0%, #33241a 50%, #1a130e 100%)'
 const CHIPS = [
@@ -13,16 +14,12 @@ const CHIPS = [
   { label: 'Flights', icon: 'plane', pos: 'left-[-8%] top-[58%]' },
 ]
 
-/** Contact hero art: Mohammed Shafi in a gold arch, a signature underline that inks itself, floating service chips. */
+/** Contact hero art: the agency's emblem in a gold arch, Mohammed Shafi's name with a signature underline that inks itself, floating service chips. */
 export default function PersonCard() {
   const root = useRef(null)
   const tl = useRef(null)
   const ready = useAppReady()
   const readyRef = useRef(ready)
-  const initials = contact.person
-    .split(' ')
-    .map((p) => p[0])
-    .join('')
 
   const { context: gsapCtx } = useGSAP(
     () => {
@@ -59,7 +56,9 @@ export default function PersonCard() {
             <div className="pc-zoom absolute inset-0">
               <Photo src={contact.photo} alt={`${contact.person}, ${contact.role} at Al Balaagh Travels`} fallback={FALLBACK} width={800} height={1000}>
                 <div className="pattern-overlay absolute inset-0 opacity-[0.08]" />
-                <span className="absolute inset-0 grid place-items-center font-display text-[7rem] font-semibold text-gold-200/40">{initials}</span>
+                <span className="absolute inset-0 grid place-items-center pb-[12%]">
+                  <BrandSeal className="w-[64%] drop-shadow-[0_10px_30px_rgba(0,0,0,0.55)]" />
+                </span>
               </Photo>
             </div>
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-ink-950/95 to-transparent" />

@@ -227,12 +227,12 @@ export default function Navbar({ show }) {
       <header ref={bar} className={`fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 ${scrolled ? 'py-2.5' : 'py-4 lg:py-6'} ${show ? '' : 'invisible'}`}>
         <div className="px-3">
           <div
-            className={`relative mx-auto flex max-w-[1320px] items-center justify-between gap-6 rounded-full px-4 transition-[padding,border-color,box-shadow] duration-500 sm:px-6 ${
+            className={`relative mx-auto flex max-w-[1320px] items-center justify-between gap-2 rounded-full px-3 transition-[padding,border-color,box-shadow] duration-500 sm:gap-6 sm:px-6 ${
               scrolled || mega ? 'glass-strong py-2 lg:max-w-[1240px]' : 'border border-transparent py-1'
             }`}
           >
             <Link to="/" onClick={onHomeClick} aria-label="Al Balaagh Travels — home">
-              <Logo compact={scrolled} />
+              <Logo compact={scrolled} fit />
             </Link>
 
             <nav aria-label="Primary" className="hidden lg:block">
@@ -276,12 +276,13 @@ export default function Navbar({ show }) {
                 <Icon name="globe" className="h-3.5 w-3.5 text-gold-200" />
                 EN
               </span> */}
-              <Link to="/contact" className="btn btn-primary hidden whitespace-nowrap py-1.5 pl-5 text-sm md:inline-flex">
-                Enquire Now
-                <span className="btn-arrow h-8 w-8">
-                  <Icon name="arrowRight" className="h-3.5 w-3.5" />
-                </span>
-              </Link>
+              {/* accreditation badges (from the agency's own signage) in place of the old "Enquire Now" button;
+                  shown on every screen size, growing in steps: phone → tablet → desktop */}
+              <div className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-gold-400/50 bg-cream-50 px-2.5 shadow-[0_6px_20px_-8px_rgba(0,0,0,0.6)] sm:h-12 sm:gap-3 sm:px-4 lg:h-14 lg:gap-4 lg:px-5">
+                <img src="/images/badges/iata.webp" alt="IATA" title="IATA" width="443" height="240" className="h-5.5 w-auto sm:h-8 lg:h-10" />
+                <span className="h-6 w-px bg-gold-400/60 sm:h-8 lg:h-10" aria-hidden="true" />
+                <img src="/images/badges/ministry-hajj-umrah.webp" alt="Ministry of Hajj and Umrah" title="Ministry of Hajj and Umrah" width="359" height="240" className="h-7 w-auto sm:h-10 lg:h-12" />
+              </div>
               <button
                 ref={burger}
                 type="button"

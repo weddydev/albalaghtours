@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { gsap, ScrollTrigger, SplitText, loopsOnlyWhenVisible, useGSAP } from '../../lib/gsap'
 import { getLenis, isScrollLocked, onScrollLock, scrollToTarget } from '../../lib/lenis'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
 import { useMagnetic } from '../../hooks/useMagnetic'
-import { hero, trustBadges, waLink } from '../../data/content'
+import { hero, trustBadges } from '../../data/content'
 import Icon from '../ui/Icon'
 import HeroHeadline from './HeroHeadline'
 import SecretLayer from './SecretLayer'
@@ -45,12 +46,12 @@ function IntroUI({ onExplore, cue = 'Scroll to take off' }) {
               <Icon name="arrowRight" className="h-4 w-4" />
             </span>
           </a>
-          <a ref={b} href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-            WhatsApp Us
+          <Link ref={b} to="/contact" className="btn btn-ghost">
+            Enquire Now
             <span className="btn-arrow">
-              <Icon name="whatsapp" className="h-4 w-4" />
+              <Icon name="mail" className="h-4 w-4" />
             </span>
-          </a>
+          </Link>
         </div>
       </div>
       <div className="h-stats pointer-events-none absolute inset-x-0 bottom-5 z-[8] flex items-center justify-between px-6 text-[0.65rem] tracking-[0.18em] text-mist-500 lg:px-10">
@@ -345,9 +346,11 @@ export default function Hero({ start }) {
           .fromTo(q('.h-clouds'), { autoAlpha: 0, yPercent: 40, scale: 1 }, { autoAlpha: 1, yPercent: -5, scale: 1.45, duration: 2.2, ease: 'power1.in' }, 3.9)
           .to(q('.h-clouds'), { autoAlpha: 0, yPercent: -45, scale: 2, duration: 1.6 }, 6.0)
           .fromTo(q('.h-finale'), { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1.04, duration: 2.2, ease: 'power1.out' }, 5.7)
-          .fromTo(q('.h-bloom'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 6.1)
-          .to(q('.h-bloom'), { autoAlpha: 0.35, duration: 1.2 }, 6.9)
-          .fromTo(q('.h-final-item'), { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, stagger: 0.25, duration: 1.2, ease: 'power2.out' }, 7.0)
+          .fromTo(q('.h-bloom'), { autoAlpha: 0 }, { autoAlpha: 0.8, duration: 0.6 }, 6.0)
+          // the bloom sits right behind the copy: dim it before the copy arrives so the text never fades in over a glare
+          .to(q('.h-bloom'), { autoAlpha: 0.15, duration: 0.7 }, 6.5)
+          // copy lands quickly and is fully readable well before the hold, even if the scroll stops mid-way
+          .fromTo(q('.h-final-item'), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.7, ease: 'power2.out' }, 6.6)
         lightPin(0, 0.45)
         lightPin(1, 3.9)
         lightPin(2, 6.9)

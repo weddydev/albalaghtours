@@ -32,13 +32,14 @@ export function LogoMark({ className = 'h-11 w-11' }) {
   )
 }
 
-export default function Logo({ className = '', compact = false }) {
+/** `fit`: a smaller wordmark on phones, so the navbar has room for the accreditation badges. */
+export default function Logo({ className = '', compact = false, fit = false }) {
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <LogoMark className={compact ? 'h-9 w-9' : 'h-11 w-11'} />
+    <span className={`inline-flex items-center ${fit ? 'gap-2 sm:gap-3' : 'gap-3'} ${className}`}>
+      <LogoMark className={`shrink-0 ${fit ? 'h-8 w-8 sm:h-11 sm:w-11' : compact ? 'h-9 w-9' : 'h-11 w-11'} ${fit && compact ? 'sm:h-9 sm:w-9' : ''}`} />
       <span className="flex flex-col whitespace-nowrap leading-none">
-        <span className="font-display text-[1.55rem] font-semibold tracking-wide text-cream-50">Al Balaagh</span>
-        <span className="mt-1 text-[0.58rem] font-medium tracking-[0.34em] text-gold-200">TRAVELS</span>
+        <span className={`font-display font-semibold tracking-wide text-cream-50 ${fit ? 'text-[1.2rem] sm:text-[1.55rem]' : 'text-[1.55rem]'}`}>Al Balaagh</span>
+        <span className={`mt-1 font-medium text-gold-200 ${fit ? 'text-[0.5rem] tracking-[0.3em] sm:text-[0.58rem] sm:tracking-[0.34em]' : 'text-[0.58rem] tracking-[0.34em]'}`}>TRAVELS</span>
       </span>
     </span>
   )

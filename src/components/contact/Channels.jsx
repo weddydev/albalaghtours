@@ -4,7 +4,7 @@ import { useNearGSAP } from '../../hooks/useNearGSAP'
 import { contact, mapsLink, waLink } from '../../data/content'
 import Icon from '../ui/Icon'
 
-/** Three ways to reach us. Cards tip up into place; each medallion sends out a slow gold ripple. */
+/** Ways to reach us: call, WhatsApp, visit, then email + social links. Cards tip up into place; each medallion sends out a slow gold ripple. */
 export default function Channels() {
   const root = useRef(null)
 
@@ -90,6 +90,49 @@ export default function Channels() {
             {contact.branch.note}
           </p>
           {/* TODO: confirm with client — office hours */}
+        </li>
+        <li className="ch-card glass flex flex-col gap-6 rounded-[28px] p-7 md:col-span-3 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-5">
+            <Medallion icon="mail" />
+            <div className="min-w-0">
+              <h2 className="font-display text-3xl text-cream-50">Email us</h2>
+              <a
+                href={`mailto:${contact.email}`}
+                className="group mt-1 inline-flex min-h-11 items-center gap-2 break-all text-lg text-cream-100 transition hover:text-gold-200 sm:text-xl"
+              >
+                {contact.email}
+                <Icon name="arrowRight" className="h-4 w-4 shrink-0 text-gold-300 transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3 border-t border-gold-400/15 pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+            <p className="text-xs uppercase tracking-[0.24em] text-gold-300">Follow us</p>
+            <ul className="flex gap-3">
+              {contact.socials.map((s) => {
+                const cls = 'grid h-12 w-12 place-items-center rounded-full border border-gold-400/45 text-gold-200 transition'
+                return (
+                  <li key={s.id}>
+                    {s.href ? (
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Al Balaagh Travels on ${s.label}`}
+                        className={`${cls} hover:border-gold-200 hover:bg-gold-400/10 hover:text-gold-100`}
+                      >
+                        <Icon name={s.icon} className="h-5 w-5" />
+                      </a>
+                    ) : (
+                      // no profile link yet: show the icon, but don't send people to a dead link
+                      <span className={`${cls} cursor-default opacity-60`} title={`${s.label} — coming soon`}>
+                        <Icon name={s.icon} className="h-5 w-5" title={`${s.label} (coming soon)`} />
+                      </span>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         </li>
       </ul>
     </section>

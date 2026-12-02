@@ -15,6 +15,13 @@ export const contact = {
     { label: '+91 90305 86777', href: 'tel:+919030586777' },
   ],
   whatsappNumber: '919030229940',
+  email: 'albalaaghhajumrah@gmail.com',
+  // TODO: client to send the profile links — paste each URL into `href`; an empty href shows the icon as "coming soon"
+  socials: [
+    { id: 'instagram', label: 'Instagram', icon: 'instagram', href: '' },
+    { id: 'x', label: 'X (Twitter)', icon: 'x', href: '' },
+    { id: 'youtube', label: 'YouTube', icon: 'youtube', href: '' },
+  ],
   address: {
     lines: [
       'S.No. F12, Mawin Zam Zam Plaza,',
@@ -101,7 +108,7 @@ const SERVICE_LIST = [
     icon: 'kaaba',
     motif: 'kaaba',
     tone: 'night',
-    image: '/images/hajj-umrah/umrah-group-haram.webp',
+    image: '/images/hajj-umrah/hajj-kaaba-clocktower.webp', // client's own photo
     kicker: 'Hajj 2027 · Ziyarath Special Umrah',
     heading: { lines: ['Haj &', 'Umrah'], accent: 1 },
     intro:
@@ -134,7 +141,7 @@ const SERVICE_LIST = [
       { q: 'How do I book Hajj 2027?', a: 'Speak to the office for the total package price, travel dates, hotel arrangements and final booking terms.' },
       {
         q: 'How can I get in touch?',
-        a: 'Call +91 90302 29940 or +91 90305 86777, or tap the WhatsApp button. Visit us in Hyderabad (Mehdipatnam) or Vijayawada (Panja Center).',
+        a: 'Call +91 90302 29940 or +91 90305 86777, or tap the WhatsApp button. Visit us in Hyderabad (Mehdipatnam) or Vijayawada (Wynchipet ).',
       },
     ],
     related: ['air-ticketing', 'visa-services', 'hotel-bookings'],
@@ -214,7 +221,7 @@ const SERVICE_LIST = [
     icon: 'palm',
     motif: 'palm',
     tone: 'dusk',
-    image: '/images/services/holiday.webp',
+    image: '/images/services/holiday-santorini.webp',
     kicker: 'Tailor-made · Worldwide',
     heading: { lines: ['Holiday', 'Packages'], accent: 0 },
     intro: 'Holidays shaped around you — the places, the pace and the food you are comfortable with.',
@@ -478,7 +485,7 @@ const SERVICE_LIST = [
     icon: 'bus',
     motif: 'bus',
     tone: 'sand',
-    image: '/images/transport/bus-1.webp',
+    image: '/images/transport/coach-pilgrims.webp', // client's own photo
     kicker: 'Jeddah · Makkah · Madinah',
     heading: { lines: ['Private', 'Transfers'], accent: 1 },
     intro: 'Luxury, fully air-conditioned coaches with comfortable seating, for transfers between Jeddah, Makkah and Madinah.',
@@ -493,7 +500,9 @@ const SERVICE_LIST = [
     ],
     routes: ['Jeddah', 'Makkah', 'Madinah'],
     // Gallery — representative photos of luxury AC coaches (TODO: client to supply licensed / own photos)
-    coaches: [1, 2].map((n) => ({ src: `/images/transport/bus-${n}.webp`, alt: `Luxury air-conditioned coach — photo ${n}`, caption: 'Luxury AC coach' })),
+    coaches: [
+      { src: '/images/transport/coach-pilgrims.webp', alt: 'Pilgrims loading their bags onto a luxury coach', caption: 'Pilgrims boarding' },
+    ],
     offer: [
       { icon: 'bus', title: 'Luxury coaches', text: 'Coaches for transfers between Jeddah, Makkah and Madinah.' },
       { icon: 'sparkle', title: 'Fully air-conditioned', text: 'Every coach is fully air-conditioned.' },
@@ -629,10 +638,9 @@ export const servicePath = (s) => s.path ?? `/services/${s.slug}`
  *   packages/hajj-premium 1780265861345 (Hajj 2027) · umrah-standard 1646424857576 (Umrah group)
  *   hotel-3 1631049307264 (Makkah stay) · hotel-6 1621293954908 (Madinah stay) — representative only
  *   madinah 1591604129939 · makkah-clocktower 1643134974035
- *   services/air 1762486979891 · haj-umrah 1605553378313 · holiday 1530789253388 · visa 1655722725332
+ *   services/air 1762486979891 · haj-umrah 1605553378313 · holiday 1530789253388 (Türkiye card) · holiday-santorini 1777928163243 (Xiaoqian Shen) · visa 1655722725332
  *   services/immigration 1786852448829 · passport 1454496406107 · insurance 1763618769707
- *   services/hotel 1785910723802 · attestation 1619418602850 · vfs 1633526543814
- * TODO: confirm with client — swap in the agency's own photos of the actual hotels when available.
+ *   services/hotel 1785910723802 · attestation 1619418602850 · vfs 1633526543814 * TODO: confirm with client — swap in the agency's own photos of the actual hotels when available.
  * ---------------------------------------------------------------------------------------- */
 
 /* ------------------------------------------------------------------------------------------
@@ -901,6 +909,7 @@ const pilgrimagePhoto = (file, alt, caption) => ({ src: `/images/hajj-umrah/${fi
 
 export const hajjUmrahGallery = [
   pilgrimagePhoto('umrah-kaaba-night.webp', 'Holy Kaaba and Makkah Clock Tower at night with pilgrims', 'Makkah Al-Mukarramah'),
+  pilgrimagePhoto('madinah-masjid-nabawi.webp', 'Masjid an-Nabawi in Madinah with the Green Dome and minarets at dusk', 'Madinah Al-Munawwarah'),
   pilgrimagePhoto('umrah-group-haram.webp', 'Al Balaagh Umrah pilgrim group in Ihram at Masjid al-Haram courtyard', 'Umrah Group at Masjid al-Haram'),
   pilgrimagePhoto('umrah-flight-arrival.webp', 'Pilgrims in Ihram arriving via direct flight in Jeddah with Al Balaagh kits', 'Direct Flight Arrival in Jeddah'),
   pilgrimagePhoto('umrah-ziyarath-group.webp', 'Pilgrim group during Ziyarath tour with mountain background and pigeons', 'Madinah & Makkah Ziyarath Tour'),
@@ -1172,8 +1181,8 @@ const SAMPLE_QUOTE = 'Sample review — a guest’s own words about their journe
 const REVIEWS = [
   // Sample — TODO: replace with real customer reviews
   { type: 'video', name: 'Sample guest', city: 'Hyderabad', src: '/video-section/first%20video%20.mp4', poster: '/images/reviews/poster-1.jpg', quote: '', sample: true },
-  { type: 'video', name: 'Sample guest', city: 'Hyderabad', src: '/video-section/second%20video%20.mp4', poster: '/images/reviews/poster-2.jpg', quote: '', sample: true },
-  { type: 'video', name: 'Sample guest', city: 'Vijayawada', src: '/video-section/third%20video%20.mp4', poster: '/images/reviews/poster-3.jpg', quote: '', sample: true },
+  { type: 'video', name: 'Sample guest', city: 'Vijayawada', src: '/video-section/second%20video%20.mp4', poster: '/images/reviews/poster-2.jpg', quote: '', sample: true },
+  { type: 'video', name: 'Sample guest', city: 'Hyderabad', src: '/video-section/third%20video%20.mp4', poster: '/images/reviews/poster-3.jpg', quote: '', sample: true },
   // Real guest photos from review-photos
   {
     type: 'photo',
@@ -1236,11 +1245,11 @@ export const officePhotos = [
 export const flyers = {
   umrah: [
     {
-      src: '/images/umrah/umrah-flyer-1.webp',
-      w: 719,
-      h: 1599,
-      caption: 'Deluxe Umrah Package',
-      alt: 'Al Balaagh Travels Deluxe Umrah Package flyer: Makkah and Madinah, flight journey, Makkah and Madinah hotels, package inclusions, four Umrahs and additional Ziyarat, with contact details.',
+      src: '/images/umrah/umrah-itinerary.webp',
+      w: 1024,
+      h: 1536,
+      caption: 'Umrah Packages Itinerary',
+      alt: 'Al Balaagh Travels Umrah packages itinerary: Nov Standard 16–30 Nov 2026, Nov Deluxe 23 Nov–7 Dec 2026, Dec Deluxe 21 Dec 2026–4 Jan 2027, Shab-e-Baraath Deluxe 13–27 Jan 2027, Ramadan First 20 Days 6–27 Feb 2027, Ramadan Full Month 6 Feb–9 Mar 2027, Ramadan Last 20 Days 16 Feb–9 Mar 2027, Shawwal Standard 10–24 Mar 2027.',
     },
     {
       src: '/images/umrah/umrah-flyer-2.webp',
@@ -1248,6 +1257,14 @@ export const flyers = {
       h: 1491,
       caption: 'Deluxe Umrah Package',
       alt: 'Al Balaagh Travels Deluxe Umrah Package flyer: departure date, Makkah and Madinah hotels, package facilities, with contact details.',
+    },
+    {
+      // client's flyer (from a phone screenshot, so it is small); the client confirmed the details
+      src: '/images/umrah/umrah-dec21-itinerary.webp',
+      w: 582,
+      h: 605,
+      caption: '21 Dec Group — Day-wise Itinerary',
+      alt: '21 December 2026 Umrah group, day and date wise itinerary with 4 Umrahs: depart Hyderabad 21 Dec for Jeddah and Makkah with night Umrah; Taif and Bani Saad (Umrah 2) 23 Dec; Haram Ziyarath 24 Dec; Juma prayer 25 Dec; Suleh Hudebiya, museum and Kiswa (Umrah 3) 26 Dec; local Ziyarath with Joarana (Umrah 4) 27 Dec; optional Umrah from Masjid e Ayesha 29 Dec; Makkah to Madinah with Badr 30 Dec; Madinah Ziyarath and Rowdah 31 Dec; Juma prayer 1 Jan; Mazaraath and shopping 2 Jan; check-out to Jeddah airport 3 Jan; land in Hyderabad 10 AM 4 Jan 2027. Hotels: Makkah — Swiss Al Khaleel, Ibrahim Khaleel Road (400 m), 9 nights; Madinah — Diwan Al Madinah, Baab Salam (150 m), 5 nights.',
     },
   ],
   albania: [
@@ -1278,6 +1295,4 @@ export const photoCredits = [
   { file: '/images/albania/riviera.webp', title: "Ksamil, Albania (by Pudelek)", author: "Pudelek", license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Ksamil,_Albania_(by_Pudelek).JPG' },
   { file: '/images/albania/mountains.webp', title: "Ndërlysaj, Theth - 2018 05", author: "Liridon", license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Nd%C3%ABrlysaj,_Theth_-_2018_05.jpg' },
   { file: '/images/albania/flag.webp', title: "Albanian Flag in the wave", author: "Aldo Vukaj", license: 'CC0', licenseUrl: 'http://creativecommons.org/publicdomain/zero/1.0/deed.en', source: 'https://commons.wikimedia.org/wiki/File:Albanian_Flag_in_the_wave.jpg' },
-  { file: '/images/transport/bus-1.webp', title: "Mercedes-Benz O 350 Tourismo 01", author: "Huhu Uet alias Frank Schwichtenberg", license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0', source: 'https://commons.wikimedia.org/wiki/File:Mercedes-Benz_O_350_Tourismo_01.jpg' },
-  { file: '/images/transport/bus-2.webp', title: "Setra S416GT-HD bus from Slovakia", author: "High Contrast", license: 'CC BY 3.0 de', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/de/deed.en', source: 'https://commons.wikimedia.org/wiki/File:Setra_S416GT-HD_bus_from_Slovakia.JPG' },
 ]
