@@ -9,7 +9,7 @@ const PINS = [40, 500, 960]
 export function FinaleBackdrop({ className = '' }) {
   return (
     <>
-      <div className={`h-finale absolute inset-0 z-[7] ${className}`}>
+      <div className={`h-finale pointer-events-none absolute inset-0 z-[7] ${className}`}>
         <Photo src={heroMedia.finale} fallback={WARM_DARK} width={2000} height={1333} sizes="100vw" rays />
         <div className="absolute inset-0 bg-[#c8963e] opacity-30 mix-blend-color" />
         <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_45%,transparent_30%,rgb(23_17_13/0.75))]" />
