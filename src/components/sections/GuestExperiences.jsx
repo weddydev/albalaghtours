@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { gsap, ScrollTrigger } from '../../lib/gsap'
 import { useNearGSAP } from '../../hooks/useNearGSAP'
-import { reviews, waLink } from '../../data/content'
+import { reviews, waLink, whyChooseUs } from '../../data/content'
 import SectionHeading from '../ui/SectionHeading'
 import { ArchFrame } from '../ui/Ornaments'
 import Photo from '../ui/Photo'
@@ -91,8 +91,32 @@ function VideoCard({ r, i, onPlay }) {
   )
 }
 
-/** Quote carousel: ← / → keys (when focused), prev / next, dots, horizontal swipe. */
-function QuoteCarousel({ items }) {
+const renderQuote = (r) => (
+  <>
+    <Icon name="quote" strokeWidth={1.2} className="mx-auto h-10 w-10 text-gold-300" />
+    <blockquote className="mt-5 font-display text-[clamp(1.4rem,2.6vw,2rem)] italic leading-snug text-cream-50">“{r.quote}”</blockquote>
+    <p className="mt-5 flex items-center justify-center gap-3 text-sm text-gold-200">
+      {byline(r)}
+      <SampleBadge r={r} />
+    </p>
+  </>
+)
+
+const renderReason = (p, i, total) => (
+  <>
+    <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-gold-400/50 bg-gold-400/10 text-gold-200 shadow-[0_0_30px_-8px_rgba(200,150,62,0.7)]">
+      <Icon name={p.icon} strokeWidth={1.3} className="h-7 w-7" />
+    </span>
+    <p className="mt-4 text-[0.68rem] uppercase tracking-[0.28em] text-gold-300">
+      {String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+    </p>
+    <p className="mt-3 font-display text-[clamp(1.7rem,3.2vw,2.4rem)] leading-tight text-cream-50">{p.title}</p>
+    <p className="mx-auto mt-4 max-w-xl text-[1.02rem] leading-relaxed text-mist-300">{p.text}</p>
+  </>
+)
+
+/** Slide carousel (guest quotes, or the reasons to choose us): ← / → keys (when focused), prev / next, dots, horizontal swipe. */
+function Carousel({ items, label, render }) {
   const [i, setI] = useState(0)
   const slide = useRef(null)
   const touch = useRef(null)
@@ -129,34 +153,29 @@ function QuoteCarousel({ items }) {
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="Guest quotes"
+      aria-label={label}
       tabIndex={0}
       onKeyDown={onKey}
       onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
       onTouchEnd={onTouchEnd}
       className="ge-quotes glass-strong relative mx-auto max-w-[860px] touch-pan-y rounded-[32px] px-6 pb-8 pt-10 text-center outline-none focus-visible:ring-2 focus-visible:ring-gold-200 sm:px-14"
     >
-      <Icon name="quote" strokeWidth={1.2} className="mx-auto h-10 w-10 text-gold-300" />
       <div ref={slide} aria-live="polite" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`}>
-        <blockquote className="mt-5 font-display text-[clamp(1.4rem,2.6vw,2rem)] italic leading-snug text-cream-50">“{r.quote}”</blockquote>
-        <p className="mt-5 flex items-center justify-center gap-3 text-sm text-gold-200">
-          {byline(r)}
-          <SampleBadge r={r} />
-        </p>
+        {render(r, i, items.length)}
       </div>
       {items.length > 1 && (
         <div className="mt-7 flex items-center justify-center gap-4">
-          <button type="button" onClick={() => go(i - 1)} aria-label="Previous quote" className="grid h-11 w-11 place-items-center rounded-full border border-gold-400/45 text-gold-200 transition hover:border-gold-200 hover:bg-gold-400/10">
+          <button type="button" onClick={() => go(i - 1)} aria-label="Previous"className="grid h-11 w-11 place-items-center rounded-full border border-gold-400/45 text-gold-200 transition hover:border-gold-200 hover:bg-gold-400/10">
             <Icon name="chevronLeft" className="h-5 w-5" />
           </button>
           <div className="flex gap-1">
             {items.map((_, k) => (
-              <button key={k} type="button" onClick={() => go(k)} aria-label={`Show quote ${k + 1}`} aria-current={k === i ? 'true' : undefined} className="grid h-11 w-7 place-items-center">
+              <button key={k} type="button" onClick={() => go(k)} aria-label={`Show ${k + 1} of ${items.length}`} aria-current={k === i ? 'true' : undefined} className="grid h-11 w-7 place-items-center">
                 <span className={`block h-2 rounded-full transition-all duration-500 ${k === i ? 'w-6 bg-gold-200' : 'w-2 bg-gold-400/40'}`} />
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => go(i + 1)} aria-label="Next quote" className="grid h-11 w-11 place-items-center rounded-full border border-gold-400/45 text-gold-200 transition hover:border-gold-200 hover:bg-gold-400/10">
+          <button type="button" onClick={() => go(i + 1)} aria-label="Next"className="grid h-11 w-11 place-items-center rounded-full border border-gold-400/45 text-gold-200 transition hover:border-gold-200 hover:bg-gold-400/10">
             <Icon name="chevronRight" className="h-5 w-5" />
           </button>
         </div>
@@ -238,12 +257,21 @@ export default function GuestExperiences() {
           </>
         )}
 
-        {/* text reviews */}
+        {/* written reviews from guests (only once real ones are added in content.js) */}
         {quotes.length > 0 && (
           <div className="mt-16">
-            <QuoteCarousel items={quotes} />
+            <Carousel items={quotes} label="Guest quotes" render={renderQuote} />
           </div>
         )}
+
+        {/* the agency's own promises — not guest reviews */}
+        <h3 className="mt-16 flex items-center gap-3 font-display text-2xl text-cream-50">
+          <Icon name="award" className="h-5 w-5 text-gold-300" />
+          Why travellers choose us
+        </h3>
+        <div className="mt-6">
+          <Carousel items={whyChooseUs} label="Why travellers choose us" render={renderReason} />
+        </div>
 
         <p className="mt-10 text-center text-sm text-mist-300">
           Travelled with us?{' '}

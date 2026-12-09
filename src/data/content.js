@@ -1176,7 +1176,6 @@ export const albania = {
 // Switch to false at launch to hide every sample entry below.
 export const SHOW_SAMPLE_REVIEWS = true
 
-const SAMPLE_QUOTE = 'Sample review — a guest’s own words about their journey will appear here.'
 const REVIEWS = [
   // Sample — TODO: replace with real customer reviews
   { type: 'video', name: 'Sample guest', city: 'Hyderabad', src: '/video-section/first%20video%20.mp4', poster: '/images/reviews/poster-1.jpg', quote: '', sample: true },
@@ -1223,12 +1222,23 @@ const REVIEWS = [
     alt: 'Al Balaagh travel group outside airport terminal building arriving in Albania',
     aspect: 'aspect-[16/10]',
   },
-  // Sample — TODO: replace with real customer reviews
-  { type: 'text', name: 'Sample guest', city: 'Hyderabad', src: '', poster: '', quote: SAMPLE_QUOTE, sample: true },
-  { type: 'text', name: 'Sample guest', city: 'Vijayawada', src: '', poster: '', quote: SAMPLE_QUOTE, sample: true },
-  { type: 'text', name: 'Sample guest', city: 'Hyderabad', src: '', poster: '', quote: SAMPLE_QUOTE, sample: true },
+  // Written reviews: add real ones from guests here (with their OK), e.g.
+  //   { type: 'text', name: 'Mohammed A.', city: 'Hyderabad', quote: 'Their own words…' },
+  // They show in a quote carousel above "Why travellers choose us".
 ]
 export const reviews = REVIEWS.filter((r) => SHOW_SAMPLE_REVIEWS || !r.sample)
+
+/* WHY TRAVELLERS CHOOSE US — the agency's own promises (not guest reviews), on the home #reviews
+ * section. Every line repeats a fact already given by the client elsewhere on the site. */
+export const whyChooseUs = [
+  { icon: 'plane', title: 'Direct Umrah flights', text: 'Our Ziyarath Special Umrah group flies direct, Hyderabad–Jeddah and Madinah–Hyderabad, with no long layovers for elders and families.' },
+  { icon: 'bus', title: 'Private buses through Hajj', text: 'Private buses take our pilgrims through all 5 days of Hajj, and luxury air-conditioned coaches run between Jeddah, Makkah and Madinah.' },
+  { icon: 'utensils', title: 'Food you are used to', text: 'A platinum Indian set menu on Hajj, and Hyderabadi buffet meals with tea served three times on the Umrah group.' },
+  { icon: 'shirt', title: 'Laundry taken care of', text: 'Unlimited laundry on Hajj, and laundry in both Makkah and Madinah on the Umrah group, so you can focus on your ibadah.' },
+  { icon: 'mapPin', title: 'Ziyarath included', text: 'Visits to the sacred sites of Makkah, Madinah and Taif, plus extra Madinah Ziyarath on the Umrah group.' },
+  { icon: 'globe', title: 'One desk for the whole trip', text: 'Flights, visas, hotels, insurance and passports arranged together, from our offices in Hyderabad and Vijayawada.' },
+  { icon: 'headset', title: 'Here for you since 2016', text: 'Call, WhatsApp or walk into our Mehdipatnam office: the same team guides you from the first question to your return home.' },
+]
 
 /* OFFICE PHOTOS — "Visit our office" on the contact page. TODO: client to supply photos. */
 export const officePhotos = [
