@@ -278,10 +278,20 @@ export default function Navbar({ show }) {
               </span> */}
               {/* accreditation badges (from the agency's own signage) in place of the old "Enquire Now" button;
                   shown on every screen size, growing in steps: phone → tablet → desktop */}
-              <div className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-gold-400/50 bg-cream-50 px-2.5 shadow-[0_6px_20px_-8px_rgba(0,0,0,0.6)] sm:h-12 sm:gap-3 sm:px-4 lg:h-14 lg:gap-4 lg:px-5">
-                <img src="/images/badges/iata.webp" alt="IATA" title="IATA" width="443" height="240" className="h-5.5 w-auto sm:h-8 lg:h-10" />
-                <span className="h-6 w-px bg-gold-400/60 sm:h-8 lg:h-10" aria-hidden="true" />
-                <img src="/images/badges/ministry-hajj-umrah.webp" alt="Ministry of Hajj and Umrah" title="Ministry of Hajj and Umrah" width="359" height="240" className="h-7 w-auto sm:h-10 lg:h-12" />
+              <div className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-gold-400/50 bg-cream-50 px-2.5 shadow-[0_6px_20px_-8px_rgba(0,0,0,0.6)] sm:h-10 sm:gap-2.5 sm:px-3.5 lg:h-11 lg:gap-3 lg:px-4">
+                <img src="/images/badges/iata-blue.webp" alt="IATA" title="IATA" width="443" height="240" className="h-5 w-auto sm:h-6 lg:h-7" />
+                <span className="h-5 w-px bg-gold-400/60 sm:h-6 lg:h-7" aria-hidden="true" />
+                {/* the emblem's own Arabic line is too small to read as an image, so the name is set as text
+                    (wherever the bar has room: tablet, and wide desktop) */}
+                <span className="flex items-center gap-1.5" title="Ministry of Hajj and Umrah">
+                  <img src="/images/badges/ministry-emblem.webp" alt="Ministry of Hajj and Umrah" width="205" height="201" className="h-6 w-auto sm:h-7 lg:h-8" />
+                  <span className="hidden leading-none sm:block lg:hidden xl:block" aria-hidden="true">
+                    <span dir="rtl" lang="ar" className="block text-right text-[0.72rem] font-bold text-ink-900">
+                      وزارة الحج والعمرة
+                    </span>
+                    <span className="mt-1 block whitespace-nowrap text-[0.55rem] font-semibold uppercase tracking-[0.08em] text-gold-600">Ministry of Hajj &amp; Umrah</span>
+                  </span>
+                </span>
               </div>
               <button
                 ref={burger}

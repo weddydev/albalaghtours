@@ -9,14 +9,17 @@ import TransfersTeaser from './TransfersTeaser'
 
 // Bento placement (4 cols on desktop, 2 on mobile). Order + grid-flow-dense fills every cell.
 const LAYOUT = {
-  'holiday-packages': { cls: 'col-span-2 lg:row-span-2', size: 'xl' },
-  'haj-umrah': { cls: 'lg:col-span-2', size: 'wide' },
+  'haj-umrah': { cls: 'col-span-2 lg:row-span-2', size: 'xl', rays: false }, // client photo: no "-rays" copy
+  'holiday-packages': { cls: 'lg:col-span-2', size: 'wide' },
   'immigration-services': { cls: 'lg:col-span-2', size: 'wide' },
   'vfs-appointments': { cls: 'col-span-2', size: 'wide' },
   'albania-work-visa': { cls: 'col-span-2', size: 'wide' },
   'private-transfers': { cls: 'col-span-2', size: 'wide' },
 }
-const COUNT = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][services.length] || services.length
+// in this grid Hajj & Umrah takes the big lead card and Holiday Packages its wide slot further down
+const swap = { 'holiday-packages': 'haj-umrah', 'haj-umrah': 'holiday-packages' }
+const gridServices = services.map((s) => services.find((x) => x.slug === (swap[s.slug] ?? s.slug)))
+const COUNT =['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][services.length] || services.length
 
 export default function Services() {
   const root = useRef(null)
@@ -82,12 +85,12 @@ export default function Services() {
         </div>
 
         <div className="svc-grid mt-14 grid grid-flow-dense grid-cols-2 gap-3 sm:gap-4 lg:mt-20 lg:auto-rows-[290px] lg:grid-cols-4 lg:gap-5">
-          {services.map((s) => {
+          {gridServices.map((s) => {
             const layout = LAYOUT[s.slug] || { cls: '', size: 'md' }
             return (
               <div key={s.slug} className={`svc-cell ${layout.cls}`}>
                 <div className="svc-reveal h-full">
-                  <ServiceCard service={s} size={layout.size} />
+                  <ServiceCard service={s} size={layout.size} rays={layout.rays} />
                 </div>
               </div>
             )

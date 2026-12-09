@@ -50,7 +50,7 @@ export default function HolidayIdeas() {
                   <Icon name={d.icon ?? 'globe'} strokeWidth={0.5} className="absolute right-[6%] top-[8%] h-1/2 w-1/2 text-gold-200 opacity-[0.14]" />
                 </Photo>
               </div>
-              <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink-950 via-ink-950/60 to-ink-950/5" />
+              <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink-950/95 via-ink-950/40 via-45% to-transparent" />
 
               <p className="flex items-center gap-1.5 text-[0.65rem] uppercase tracking-[0.2em] text-gold-200">
                 <Icon name="mapPin" className="h-3 w-3" />

@@ -102,15 +102,15 @@ export const nav = [
 const SERVICE_LIST = [
   {
     slug: 'haj-umrah',
-    title: 'Haj & Umrah Packages',
+    title: 'Hajj & Umrah Packages',
     short: 'Hajj 2027 and the Ziyarath Special Umrah group — good food, laundry, Ziyarath visits and private transport for Hajj.',
     subs: ['Hajj 2027 programme', 'Ziyarath Special Umrah group', 'Private buses for the 5 days of Hajj', 'Direct Umrah flights from Hyderabad'],
     icon: 'kaaba',
     motif: 'kaaba',
     tone: 'night',
-    image: '/images/hajj-umrah/hajj-kaaba-clocktower.webp', // client's own photo
+    image: '/images/hajj-umrah/hajj-2026-mina.webp', // client's own photo (Mina tents), from public/images/hajj-umrah/hajj2026.jpeg
     kicker: 'Hajj 2027 · Ziyarath Special Umrah',
-    heading: { lines: ['Haj &', 'Umrah'], accent: 1 },
+    heading: { lines: ['Hajj &', 'Umrah'], accent: 1 },
     intro:
       'Two journeys, each planned with care: Hajj 2027 with private transport through the days of Hajj, and a Ziyarath Special Umrah group flying direct.',
     long: [
@@ -221,7 +221,7 @@ const SERVICE_LIST = [
     icon: 'palm',
     motif: 'palm',
     tone: 'dusk',
-    image: '/images/services/holiday-santorini.webp',
+    image: '/images/services/holiday-london.webp', // client's photo (London), from public/images/packages/holidays1.jpeg
     kicker: 'Tailor-made · Worldwide',
     heading: { lines: ['Holiday', 'Packages'], accent: 0 },
     intro: 'Holidays shaped around you — the places, the pace and the food you are comfortable with.',
@@ -491,7 +491,7 @@ const SERVICE_LIST = [
     intro: 'Luxury, fully air-conditioned coaches with comfortable seating, for transfers between Jeddah, Makkah and Madinah.',
     long: [
       'Travel between Jeddah, Makkah and Madinah in luxury coaches that are fully air-conditioned, with comfortable seating.',
-      'On our Hajj 2027 programme, private buses take pilgrims through the 5 days of Hajj — see the transfer timeline on the Haj & Umrah page.',
+      'On our Hajj 2027 programme, private buses take pilgrims through the 5 days of Hajj — see the transfer timeline on the Hajj & Umrah page.',
     ],
     features: [
       { icon: 'bus', label: 'Luxury coaches' },
@@ -524,7 +524,7 @@ const SERVICE_LIST = [
       { q: 'Which routes do you cover?', a: 'Jeddah, Makkah and Madinah. Ask the team about your exact pickup and drop-off points.' },
       { q: 'Are the coaches air-conditioned?', a: 'Yes — the coaches are fully air-conditioned, with comfortable seating.' },
       { q: 'What does a transfer cost?', a: 'Contact the office for the current price for your route, date and group size.' },
-      { q: 'Are transfers part of your Hajj programme?', a: 'Yes. Hajj 2027 includes private bus transfers during the 5 days of Hajj — see the transfer timeline on the Haj & Umrah page.' },
+      { q: 'Are transfers part of your Hajj programme?', a: 'Yes. Hajj 2027 includes private bus transfers during the 5 days of Hajj — see the transfer timeline on the Hajj & Umrah page.' },
     ],
     related: ['haj-umrah', 'hotel-bookings', 'air-ticketing'],
     whatsapp: 'Hello Al Balaagh Travels. I would like details of your private transfers (Jeddah · Makkah · Madinah).',
@@ -611,7 +611,7 @@ const SERVICE_LIST = [
   },
 ]
 
-// Display order: international travel first; Haj & Umrah remains one of the core services.
+// Display order: international travel first; Hajj & Umrah remains one of the core services.
 const SERVICE_ORDER = [
   'holiday-packages',
   'air-ticketing',

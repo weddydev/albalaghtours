@@ -106,7 +106,7 @@ export default function WindowScene() {
             <div className="h-door-view absolute inset-0">
               <WindowView />
               {/* warm grade so the photo sits in the palette */}
-              <div className="absolute inset-0 bg-[#c8963e] opacity-30 mix-blend-color" />
+              <div className="absolute inset-0 bg-[#c8963e] opacity-10 mix-blend-color" />
               <DistantPlane />
             </div>
             <Shade />

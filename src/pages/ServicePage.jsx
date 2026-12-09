@@ -53,7 +53,7 @@ export default function ServicePage() {
             eyebrow="Umrah flyers"
             title={['Latest Umrah ', { accent: 'flyers' }]}
             lead="Our current Deluxe Umrah flyers — tap one to read it in full, then ask our team on WhatsApp for the details."
-            items={flyers.umrah}
+            items={flyers.umrah.filter((f) => f.src !== '/images/umrah/umrah-dec21-itinerary.webp')}
             whatsapp={enquiry.umrah}
             label="Umrah flyers"
           />

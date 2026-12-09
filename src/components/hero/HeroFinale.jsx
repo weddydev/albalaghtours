@@ -11,9 +11,9 @@ export function FinaleBackdrop({ className = '' }) {
     <>
       <div className={`h-finale absolute inset-0 z-[7] ${className}`}>
         <Photo src={heroMedia.finale} fallback={WARM_DARK} width={2000} height={1333} sizes="100vw" rays />
-        <div className="absolute inset-0 bg-[#c8963e] opacity-30 mix-blend-color" />
-        <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_45%,transparent_30%,rgb(23_17_13/0.75))]" />
-        <div className="absolute inset-0 bg-linear-to-b from-ink-950/70 via-ink-950/30 via-60% to-ink-900" />
+        <div className="absolute inset-0 bg-[#c8963e] opacity-10 mix-blend-color" />
+        <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_45%,transparent_40%,rgb(23_17_13/0.55))]" />
+        <div className="absolute inset-0 bg-linear-to-b from-ink-950/45 via-ink-950/10 via-60% to-ink-900" />
         {/* soft shade behind the headline + search bar so the copy reads over the bright sunset */}
         <div className="absolute inset-0 bg-[radial-gradient(55%_42%_at_50%_52%,rgb(15_10_7/0.62),rgb(15_10_7/0.3)_55%,transparent_80%)]" />
       </div>

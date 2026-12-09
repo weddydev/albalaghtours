@@ -35,9 +35,11 @@ export function ServiceArt({ service, iconClassName = '', priority = false, rays
  * stagger in, description swaps for a "View details" pill) + 3D tilt + gold spotlight.
  * Keyboard focus plays the same timeline. Touch / reduced motion: everything is shown statically.
  */
-export default function ServiceCard({ service, size = 'md', className = '' }) {
+export default function ServiceCard({ service, size = 'md', rays: raysProp, className = '' }) {
   const ref = useRef(null)
   const featured = size === 'xl'
+  // the featured card uses the photo's "-rays" copy; pass rays={false} for a photo without one
+  const rays = raysProp ?? featured
   const wide = size === 'wide'
 
   useNearGSAP(
@@ -117,12 +119,11 @@ export default function ServiceCard({ service, size = 'md', className = '' }) {
     >
       {/* imagery */}
       <div className="sc-img absolute inset-0 -z-10">
-        <ServiceArt service={service} rays={featured} />
+        <ServiceArt service={service} rays={rays} />
       </div>
-      {/* warm brown grade so every photo sits in the palette, then the legibility gradient
+      {/* legibility gradient behind the text only, so the photo stays bright above it
           (stronger on touch, where the subs list is always shown over the photo) */}
-      <div className="absolute inset-0 -z-10 bg-ink-700/45 mix-blend-multiply" />
-      <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink-950 via-ink-950/75 to-ink-950/5 pointer-coarse:via-ink-950/88 pointer-coarse:to-ink-950/25" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink-950/95 via-ink-950/45 via-45% to-transparent pointer-coarse:via-ink-950/70 pointer-coarse:to-ink-950/10" />
       <div className="sc-dim absolute inset-0 -z-10 bg-ink-950/65 opacity-0" />
       <div className="sc-spot pointer-events-none absolute left-0 top-0 -z-10 h-0 w-0">
         <div className="sc-glow absolute left-[-190px] top-[-190px] h-[380px] w-[380px] rounded-full bg-[radial-gradient(closest-side,rgb(230_194_133/0.3),rgb(200_150_62/0.08)_55%,transparent)] opacity-0" />

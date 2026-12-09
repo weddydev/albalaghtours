@@ -2,19 +2,16 @@ import { useEffect, useRef } from 'react'
 import { gsap, loopsOnlyWhenVisible, useGSAP } from '../../lib/gsap'
 import { useAppReady } from '../../lib/appState'
 import { contact, waLink } from '../../data/content'
-import { ArchFrame } from '../ui/Ornaments'
-import Photo from '../ui/Photo'
 import Icon from '../ui/Icon'
-import BrandSeal from '../ui/BrandSeal'
+import SkyFlight from './SkyFlight'
 
-const FALLBACK = 'radial-gradient(90% 70% at 50% 30%, #6b4a2a 0%, #33241a 50%, #1a130e 100%)'
 const CHIPS = [
-  { label: 'Holidays', icon: 'palm', pos: 'left-[-4%] top-[18%]' },
-  { label: 'Visas', icon: 'stamp', pos: 'right-[-6%] top-[34%]' },
-  { label: 'Flights', icon: 'plane', pos: 'left-[-8%] top-[58%]' },
+  { label: 'Holidays', icon: 'palm', pos: 'left-[-2%] top-[12%]' },
+  { label: 'Visas', icon: 'stamp', pos: 'right-[-4%] top-[40%]' },
+  { label: 'Flights', icon: 'plane', pos: 'left-[-6%] top-[62%]' },
 ]
 
-/** Contact hero art: the agency's emblem in a gold arch, Mohammed Shafi's name with a signature underline that inks itself, floating service chips. */
+/** Contact hero art: an animated sky with a looping plane (SkyFlight), Mohammed Shafi's name with a signature underline that inks itself, floating service chips. */
 export default function PersonCard() {
   const root = useRef(null)
   const tl = useRef(null)
@@ -27,9 +24,7 @@ export default function PersonCard() {
         const q = gsap.utils.selector(root)
         tl.current = gsap
           .timeline({ paused: true, defaults: { ease: 'expo.out' } })
-          .from(q('.pc-reveal'), { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' }, 0)
-          .from(q('.pc-zoom'), { scale: 1.3, duration: 2.4 }, 0)
-          .from(q('.arch-borders'), { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.6, ease: 'power2.inOut' }, 0.1)
+          .from(q('.pc-reveal'), { scale: 0.7, rotation: -12, autoAlpha: 0, duration: 1.8 }, 0)
           .from(q('.pc-name'), { y: 24, autoAlpha: 0, duration: 1 }, 0.9)
           .from(q('.pc-sign'), { drawSVG: '0%', duration: 1.2, ease: 'power2.inOut' }, 1.2)
           .from(q('.pc-chip'), { scale: 0.6, autoAlpha: 0, stagger: 0.12, duration: 0.8, ease: 'back.out(2)' }, 1.3)
@@ -48,22 +43,12 @@ export default function PersonCard() {
   }, [ready])
 
   return (
-    <div ref={root} className="relative mx-auto w-full max-w-[380px]">
+    <div ref={root} className="relative mx-auto w-full max-w-115">
       <div className="absolute inset-[-14%] -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(246_214_130/0.2),transparent)]" />
-      <div className="relative aspect-[4/5] w-full">
-        <ArchFrame className="h-full w-full" innerClassName="bg-ink-900" borderClassName="drop-shadow-[0_0_12px_rgba(200,150,62,0.45)]">
-          <div className="pc-reveal absolute inset-0">
-            <div className="pc-zoom absolute inset-0">
-              <Photo src={contact.photo} alt={`${contact.person}, ${contact.role} at Al Balaagh Travels`} fallback={FALLBACK} width={800} height={1000}>
-                <div className="pattern-overlay absolute inset-0 opacity-[0.08]" />
-                <span className="absolute inset-0 grid place-items-center pb-[12%]">
-                  <BrandSeal className="w-[64%] drop-shadow-[0_10px_30px_rgba(0,0,0,0.55)]" />
-                </span>
-              </Photo>
-            </div>
-            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-ink-950/95 to-transparent" />
-          </div>
-        </ArchFrame>
+      <div className="relative w-full">
+        <div className="pc-reveal">
+          <SkyFlight />
+        </div>
         {CHIPS.map((c) => (
           <span key={c.label} className={`pc-chip glass absolute ${c.pos} inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs text-cream-100`} aria-hidden="true">
             <Icon name={c.icon} className="h-4 w-4 text-gold-200" />

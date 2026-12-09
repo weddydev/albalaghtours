@@ -18,7 +18,8 @@ const srcSetFor = (src) => (src?.endsWith('.webp') ? `${src.replace(/\.webp$/, '
 /** The copy of a photo with soft sunbeams baked into the pixels ("name-rays.webp" + "-640"). */
 const withRays = (src) => (src?.endsWith('.webp') ? src.replace(/\.webp$/, '-rays.webp') : src)
 
-const WARM = { filter: 'sepia(0.58) saturate(0.92) contrast(1.03)' }
+// only a hint of warmth: photos keep their real colours and read bright and clear
+const WARM = { filter: 'sepia(0.08) saturate(1.12) contrast(1.05) brightness(1.06)' }
 
 /**
  * Full-bleed photo with a gradient (and optional children) underneath.
@@ -27,7 +28,7 @@ const WARM = { filter: 'sepia(0.58) saturate(0.92) contrast(1.03)' }
  * `priority`: an above-the-fold image that is likely the LCP — loaded eagerly at high priority.
  * `rays`: use the version of the photo with light rays baked in (static — part of the image itself,
  *   no runtime cost). Only some photos have one; see the "-rays.webp" files in /public/images.
- * `warm`: a light sepia grade so every photo sits in the brown palette (off for client artwork/flyers).
+ * `warm`: a very light warm grade + a little extra brightness and colour (off for client artwork/flyers).
  */
 export default function Photo({
   src: original,

@@ -97,7 +97,7 @@ const PAGES = [
           body: [
             'Departure dates, total duration, airline and package price are set group by group, so we share them directly. Call or WhatsApp us for the current details, room-sharing options and the full list of inclusions.',
           ],
-          link: { to: '/services/haj-umrah', label: 'See the full Haj & Umrah programme' },
+          link: { to: '/services/haj-umrah', label: 'See the full Hajj & Umrah programme' },
         },
       ],
     },
@@ -280,7 +280,7 @@ const PAGES = [
             { label: 'Passport services', to: '/services/passport-services' },
             { label: 'Immigration services', to: '/services/immigration-services' },
             { label: 'Attestation of certificates', to: '/services/attestation-of-certificates' },
-            { label: 'Haj & Umrah packages', to: '/services/haj-umrah' },
+            { label: 'Hajj & Umrah packages', to: '/services/haj-umrah' },
             { label: 'Private transfers · Jeddah, Makkah, Madinah', to: '/services/private-transfers' },
             { label: 'Albania work permit & job visa', to: '/albania-work-visa' },
           ],
