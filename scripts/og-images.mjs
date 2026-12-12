@@ -5,6 +5,7 @@
  *   npm run og-images
  * Output goes to /public (committed), so the normal build does not depend on this script.
  */
+import { existsSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -18,17 +19,25 @@ const outDir = join(pub, 'og')
 const W = 1200
 const H = 630
 
-/* key → [photo in /public, headline] */
+/* key → [photo in /public (the client's own photos only), headline]. A missing photo → plain brand background. */
 const CARDS = {
-  home: ['/images/destinations/dubai.webp', 'Holidays, Visas, Hajj & Umrah from Hyderabad'],
-  packages: ['/images/services/holiday.webp', 'Holiday, Hajj & Umrah Packages'],
-  destinations: ['/images/destinations/europe.webp', 'Top Destinations from Hyderabad'],
-  hotels: ['/images/madinah.webp', 'Umrah Hotels in Makkah & Madinah'],
-  contact: ['/images/services/air.webp', 'Visit Us in Mehdipatnam, Hyderabad'],
-  'albania-work-visa': ['/images/albania/tirana.webp', albania.meta.title.split(' — ')[0]],
+  home: ['/images/hajj-umrah/umrah-kaaba-night.webp', 'Holidays, Visas, Hajj & Umrah from Hyderabad'],
+  packages: ['/images/services/holiday-london.webp', 'Holiday, Hajj & Umrah Packages'],
+  destinations: ['/images/destinations/europe-london.webp', 'Top Destinations from Hyderabad'],
+  hotels: ['/images/hotels/hotel-lobby-1.webp', 'Umrah Hotels in Makkah & Madinah'],
+  contact: [null, 'Visit Us in Mehdipatnam, Hyderabad'],
+  'albania-work-visa': ['/images/albania/albania-team-1.webp', albania.meta.title.split(' — ')[0]],
   ...Object.fromEntries(services.filter((s) => !s.path).map((s) => [s.slug, [s.image, s.title]])),
   ...Object.fromEntries(seoLinks.map((p) => [p.slug, [p.image, p.label.replace(/^./, (c) => c.toUpperCase())]])),
 }
+
+/** Background when a page has no photo of its own yet: the site's warm dark gradient. */
+const PLAIN = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+  <defs><radialGradient id="bg" cx="0.75" cy="0.2" r="0.9">
+    <stop offset="0" stop-color="#6b4a2e"/><stop offset="0.45" stop-color="#33241a"/><stop offset="1" stop-color="#17110d"/>
+  </radialGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#bg)"/>
+</svg>`)
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
@@ -78,19 +87,32 @@ function overlay(title) {
 
 await mkdir(outDir, { recursive: true })
 for (const [key, [photo, title]] of Object.entries(CARDS)) {
-  const base = await sharp(join(pub, photo))
-    .resize(W, H, { fit: 'cover', position: 'attention' })
-    .modulate({ saturation: 0.9 })
-    .toBuffer()
+  const base =
+    photo && existsSync(join(pub, photo))
+      ? await sharp(join(pub, photo))
+          .resize(W, H, { fit: 'cover', position: 'attention' })
+          .modulate({ saturation: 0.9 })
+          .toBuffer()
+      : await sharp(PLAIN).png().toBuffer()
   await sharp(base)
     .composite([{ input: overlay(title) }])
     .jpeg({ quality: 82, progressive: true, mozjpeg: true })
     .toFile(join(outDir, `${key}.jpg`))
 }
 
-// logo (structured data) and iOS home-screen icon, from the favicon
-const icon = join(pub, 'favicon.svg')
-await sharp(icon, { density: 900 }).resize(512, 512).png().toFile(join(outDir, 'logo.png'))
-await sharp(icon, { density: 400 }).resize(180, 180).flatten({ background: '#1f1510' }).png().toFile(join(pub, 'apple-touch-icon.png'))
+// logo (structured data), favicons and the iOS home-screen icon, from the agency's gold emblem
+const icon = join(pub, 'images/brand/al-balaagh-logo-512.webp')
+await sharp(icon).png({ palette: true, quality: 92, compressionLevel: 9 }).toFile(join(outDir, 'logo.png'))
+// favicons: the emblem on a dark disc, so its thin gold lines still read on light browser tabs
+for (const s of [32, 48, 192]) {
+  const disc = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}"><circle cx="${s / 2}" cy="${s / 2}" r="${s / 2}" fill="#1f1510"/></svg>`)
+  const inner = Math.round(s * 0.9)
+  const mark = await sharp(icon).resize(inner, inner).toBuffer()
+  const off = Math.round((s - inner) / 2)
+  await sharp(disc).composite([{ input: mark, left: off, top: off }]).png().toFile(join(pub, `favicon-${s}.png`))
+}
+// iOS needs an opaque square: the emblem on the site's dark background, with a little room around it
+const touch = await sharp(icon).resize(152, 152).toBuffer()
+await sharp({ create: { width: 180, height: 180, channels: 4, background: '#1f1510' } }).composite([{ input: touch, left: 14, top: 14 }]).png().toFile(join(pub, 'apple-touch-icon.png'))
 
-console.log(`og-images: ${Object.keys(CARDS).length} share images, logo.png and apple-touch-icon.png written`)
+console.log(`og-images: ${Object.keys(CARDS).length} share images, logo.png, favicons and apple-touch-icon.png written`)

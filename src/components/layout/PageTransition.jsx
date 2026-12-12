@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 import { gsap, ScrollTrigger } from '../../lib/gsap'
 import { getLenis } from '../../lib/lenis'
 import { isRouteReady, preloadPath } from '../../lib/routes'
-import { LogoMark } from '../ui/Logo'
+import { LogoBadge } from '../ui/Logo'
 
 function resetScroll() {
   getLenis()?.scrollTo(0, { immediate: true, force: true })
@@ -138,7 +138,7 @@ export default function PageTransition({ children }) {
             <div className="wipe-orbit absolute inset-0">
               <Plane className="absolute -top-2 left-1/2 w-7 -translate-x-1/2" />
             </div>
-            <LogoMark className="relative h-16 w-16" />
+            <LogoBadge decorative sizes="112px" className="relative h-24 w-24" />
           </div>
         </div>
       </div>
