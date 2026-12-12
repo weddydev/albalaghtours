@@ -313,7 +313,7 @@ const PAGES = [
       },
       { q: 'Can I enquire on WhatsApp?', a: `Yes — tap any WhatsApp button on this site, or call ${PHONES}.` },
       { q: 'Do you only handle pilgrimage travel?', a: 'No. Alongside Hajj and Umrah, we plan international holidays, book flights and hotels, and help with visas and documents.' },
-      { q: 'Do you have another office?', a: 'Yes, we also have an office at Panja Center, Vijayawada.' },
+      { q: 'Do you have another office?', a: 'Yes, we also have an office at Wynchipet, Vijayawada.' },
     ],
     related: ['holiday-packages', 'air-ticketing', 'visa-services'],
     cta: { accent: 'your next trip', lead: `Tell us what you are planning — ${contact.person} or our team will reply on WhatsApp.` },

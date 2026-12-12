@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap } from '../../lib/gsap'
 import { useNearGSAP } from '../../hooks/useNearGSAP'
-import { brand, contact, mapsLink, nav, photoCredits, servicePath, services, waLink } from '../../data/content'
+import { brand, contact, mapsLink, nav, servicePath, services, waLink } from '../../data/content'
 import { seoLinks, seoPath } from '../../data/seo'
 import Logo from '../ui/Logo'
 import Icon from '../ui/Icon'
@@ -148,28 +148,6 @@ export default function Footer() {
           </p>
           <p>Mehdipatnam, Hyderabad · {contact.branch.area}, {contact.branch.city}</p>
         </div>
-        {/* attribution required by the CC BY / CC BY-SA photo licences */}
-        <details className="mx-auto max-w-[1320px] px-5 pb-6 text-[0.7rem] text-mist-500 sm:px-8 lg:px-10">
-          <summary className="cursor-pointer select-none transition hover:text-cream-100">Photo credits</summary>
-          <ul className="mt-3 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
-            {photoCredits.map((c) => (
-              <li key={c.file}>
-                <a href={c.source} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-cream-100 hover:underline">
-                  {c.title}
-                </a>{' '}
-                — {c.author},{' '}
-                {c.licenseUrl ? (
-                  <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
-                    {c.license}
-                  </a>
-                ) : (
-                  c.license
-                )}
-                , via Wikimedia Commons
-              </li>
-            ))}
-          </ul>
-        </details>
       </div>
 
       <p

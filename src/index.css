@@ -430,19 +430,27 @@
 .h-head,
 .h-clouds,
 .h-finale,
-.h-bloom,
-.h-door {
+.h-bloom {
   will-change: opacity, transform;
 }
 /* Pieces moved/scaled *inside* those layers. Without their own layer, every scroll frame repainted
    the whole window (photo + sepia filter + blend), and a JS-driven scale re-rasterized it on every
    frame. (Not the headline words: promoting them split the blended headline into extra full-screen
    compositor blend passes, which made the first screen heavier on phones.) */
-.h-door-view,
-.h-shade,
-.h-plane,
 .h-final-item {
   will-change: transform;
+}
+/* The window. `transform` pins each layer to the size it was first drawn at, so the zoom only stretches
+   it. `.h-redraw` (set briefly by Hero.jsx when the zoom is over) lifts the pin for a moment: without
+   that, one redraw at the 7× zoom stuck until the page was refreshed. */
+.h-door,
+.h-door-view,
+.h-shade,
+.h-plane {
+  will-change: opacity, transform;
+}
+.h-redraw :is(.h-door, .h-door-view, .h-shade, .h-plane) {
+  will-change: opacity;
 }
 /* Faded inside the zoomed window: on its own layer so the fade never invalidates (and forces a
    re-raster of) the whole window layer — at the zoomed size that was the scroll-back flicker. */

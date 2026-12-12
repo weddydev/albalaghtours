@@ -13,11 +13,33 @@ import LanternAccent from './LanternAccent'
 import { FinaleBackdrop, FinaleContent, RouteLine } from './HeroFinale'
 
 // --spot is set per breakpoint on the stage
-// Darkness with a soft circular hole for the lantern light. It used to be a CSS mask moved with
-// mask-position every frame (a full-screen repaint per frame); now it is a 2×-viewport layer with the
-// hole baked into its gradient, moved with a GPU transform — same picture, no repaint.
-const HOLE = 'radial-gradient(circle var(--spot) at 50% 50%, transparent 0%, rgb(23 17 13 / 0.5) 55%, rgb(23 17 13) 100%)'
-const HOLE_STYLE = { background: HOLE, willChange: 'transform' }
+// Darkness with a soft circular hole for the lantern light, moved with a GPU transform.
+// Only the hole itself is a gradient; everything around it is one flat colour, so it is built from plain
+// panels: the browser stores no pixels for a flat-colour layer. (It used to be a single 2×-viewport
+// gradient. Two of those took ~230 MB on a retina screen, nearly half of Chrome's 512 MB tile budget, and
+// on a fast scroll Chrome ran out and dropped pieces of the hero: the flicker.)
+const DARK = 'rgb(23 17 13)'
+const HOLE = `radial-gradient(circle var(--spot) at 50% 50%, transparent 0%, rgb(23 17 13 / 0.5) 55%, ${DARK} 100%)`
+// Panels overlap the (already opaque) rim of the hole by 2px so no seam can show between them.
+const RIM = 'calc(var(--spot) + 2px)'
+const HOLE_PARTS = [
+  { left: 'calc(var(--spot) * -1 - 4px)', top: 'calc(var(--spot) * -1 - 4px)', width: 'calc(var(--spot) * 2 + 8px)', height: 'calc(var(--spot) * 2 + 8px)', background: HOLE },
+  { left: '-100vw', bottom: RIM, width: '200vw', height: '100vh', background: DARK },
+  { left: '-100vw', top: RIM, width: '200vw', height: '100vh', background: DARK },
+  { right: RIM, top: `calc(${RIM} * -1)`, width: '100vw', height: `calc(${RIM} * 2)`, background: DARK },
+  { left: RIM, top: `calc(${RIM} * -1)`, width: '100vw', height: `calc(${RIM} * 2)`, background: DARK },
+]
+
+/** Zero-size anchor at the light's position; the hole and its panels hang off it. */
+function Darkness({ className = '' }) {
+  return (
+    <div className={`h-hole absolute left-0 top-0 h-0 w-0 ${className}`} style={{ willChange: 'transform' }}>
+      {HOLE_PARTS.map((style, i) => (
+        <div key={i} className="absolute" style={{ ...style, willChange: 'transform' }} />
+      ))}
+    </div>
+  )
+}
 
 // Layout offset of `el` inside `root`, ignoring transforms.
 function offsetWithin(el, root) {
@@ -139,10 +161,6 @@ export default function Hero({ start }) {
         const measure = () => {
           W = stage.clientWidth
           H = stage.clientHeight
-          holes.forEach((h) => {
-            h.style.width = `${W * 2}px`
-            h.style.height = `${H * 2}px`
-          })
           if (canPush)
             centers = chars.map((c) => {
               const o = offsetWithin(c, stage)
@@ -167,7 +185,7 @@ export default function Hero({ start }) {
           if (Math.abs(light.x - drawnX) < 0.1 && Math.abs(light.y - drawnY) < 0.1) return
           drawnX = light.x
           drawnY = light.y
-          const tr = `translate3d(${light.x - W}px, ${light.y - H}px, 0)`
+          const tr = `translate3d(${light.x}px, ${light.y}px, 0)`
           for (const h of holes) h.style.transform = tr
           gx(light.x)
           gy(light.y)
@@ -298,6 +316,8 @@ export default function Hero({ start }) {
         // push far enough that the window's rounded opening (not the cabin wall) fills the screen
         const doorScale = () => Math.max(W / (0.6 * door.offsetWidth), H / (0.42 * door.offsetHeight)) * 1.15
 
+        let zoomed = false
+        const unpin = gsap.delayedCall(0.1, () => stage.classList.remove('h-redraw')).pause()
         let stage1Until = 0.12 // replaced below once the timeline's length is known
         gsap.set(q('.h-final-item, .h-route'), { autoAlpha: 0 })
         gsap.set(q('.h-route-line'), { drawSVG: '0%' })
@@ -305,6 +325,16 @@ export default function Hero({ start }) {
 
         const s = gsap.timeline({
           defaults: { ease: 'none' },
+          // Each time the window is back at its normal size, let the browser redraw it at that size
+          // (see .h-redraw in index.css), so a redraw that happened mid-zoom can never stick.
+          onUpdate() {
+            const isZoomed = this.time() > 2.6
+            if (zoomed && !isZoomed) {
+              stage.classList.add('h-redraw')
+              unpin.restart(true)
+            }
+            zoomed = isZoomed
+          },
           scrollTrigger: {
             trigger: root.current,
             start: 'top top',
@@ -343,12 +373,12 @@ export default function Hero({ start }) {
           .fromTo(q('.h-door-view'), { scale: 1.3 }, { scale: 1, duration: 5 }, 1.0)
           .to(q('.h-lantern-out'), { autoAlpha: 0, y: -60, duration: 1 }, 2.2)
           .to(door, { scale: doorScale, duration: 3.6, ease: 'power2.in' }, 2.6)
-          .fromTo(q('.h-clouds'), { autoAlpha: 0, yPercent: 40, scale: 1 }, { autoAlpha: 1, yPercent: -5, scale: 1.45, duration: 2.2, ease: 'power1.in' }, 3.9)
-          .to(q('.h-clouds'), { autoAlpha: 0, yPercent: -45, scale: 2, duration: 1.6 }, 6.0)
-          .fromTo(q('.h-finale'), { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1.04, duration: 2.2, ease: 'power1.out' }, 5.7)
-          .fromTo(q('.h-bloom'), { autoAlpha: 0 }, { autoAlpha: 0.8, duration: 0.6 }, 6.0)
+          .fromTo(q('.h-clouds'), { opacity: 0, yPercent: 40, scale: 1 }, { opacity: 1, yPercent: -5, scale: 1.45, duration: 2.2, ease: 'power1.in' }, 3.9)
+          .to(q('.h-clouds'), { opacity: 0, yPercent: -45, scale: 1.6, duration: 1.6 }, 6.0)
+          .fromTo(q('.h-finale'), { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1.04, duration: 2.2, ease: 'power1.out' }, 5.7)
+          .fromTo(q('.h-bloom'), { opacity: 0 }, { opacity: 0.8, duration: 0.6 }, 6.0)
           // the bloom sits right behind the copy: dim it before the copy arrives so the text never fades in over a glare
-          .to(q('.h-bloom'), { autoAlpha: 0.15, duration: 0.7 }, 6.5)
+          .to(q('.h-bloom'), { opacity: 0.15, duration: 0.7 }, 6.5)
           // copy lands quickly and is fully readable well before the hold, even if the scroll stops mid-way
           .fromTo(q('.h-final-item'), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.7, ease: 'power2.out' }, 6.6)
         lightPin(0, 0.45)
@@ -358,11 +388,12 @@ export default function Hero({ start }) {
         // their GPU tiles, and re-rasterizing the full-screen headline in one frame was a hitch
         // when scrolling back up into the hero.
         s.set(q('.h-head'), { opacity: 0 }, 3.7) // headline has left the screen
-        // The window (`.h-door`) is deliberately NEVER hidden, even once the finale covers it.
-        // It is rastered once at its normal size and the zoom only stretches those tiles. Hiding it
-        // while zoomed ~6× made the browser throw its tiles away, then re-raster it at the zoomed
-        // size (thousands of tiles, hundreds of MB of GPU memory) and again at every smaller size
-        // while it shrank on the way back up: the flicker / glitching when scrolling back to the top.
+        // Once the finale covers them, put the window and the clouds back to normal size (unseen).
+        // Scrolling well past the hero makes the browser discard its layers; on the way back it redraws
+        // them at whatever scale they have at that moment. Left zoomed, the window came back at 7× size,
+        // filled the whole GPU tile budget and broke the hero until a page refresh.
+        s.set(door, { scale: 1 }, 8)
+        s.set(q('.h-clouds'), { scale: 1 }, 8)
         s.to({}, { duration: 1.5 }, 8.6) // hold the final frame before releasing
         // the darkness (`.h-dark`) is fully gone at 1.1 on the timeline; run the light a touch past that
         stage1Until = 1.2 / s.duration()
@@ -370,6 +401,8 @@ export default function Hero({ start }) {
         return () => {
           offCover()
           setStage1(false)
+          unpin.kill()
+          stage.classList.remove('h-redraw')
           ScrollTrigger.removeEventListener('refresh', measure)
           stage.removeEventListener('pointermove', onPointer)
           stage.removeEventListener('pointerdown', onPointer)
@@ -418,13 +451,13 @@ export default function Hero({ start }) {
         <SecretLayer />
         {/* deep darkness: hides the hidden layer almost completely */}
         <div className="h-dark h-dark-deep pointer-events-none absolute inset-0 z-[3] overflow-hidden">
-          <div className="h-hole absolute left-0 top-0 h-[200%] w-[200%] opacity-[0.97]" style={HOLE_STYLE} />
+          <Darkness className="opacity-[0.97]" />
         </div>
         <HeroHeadline />
 
         {/* darkness with a lantern-shaped hole */}
         <div className="h-dark pointer-events-none absolute inset-0 z-[4] overflow-hidden">
-          <div className="h-hole h-dark-fill absolute left-0 top-0 h-[200%] w-[200%]" style={HOLE_STYLE} />
+          <Darkness className="h-dark-fill" />
         </div>
         <div className="h-glow pointer-events-none absolute left-0 top-0 z-[5] lg:mix-blend-screen">
           <div
@@ -434,7 +467,7 @@ export default function Hero({ start }) {
         </div>
 
         {/* flying through cloud */}
-        <div className="h-clouds pointer-events-none invisible absolute inset-0 z-[6]">
+        <div className="h-clouds pointer-events-none absolute inset-0 z-[6] opacity-0">
           {[
             ['-20%', '55%', '95vw', 0.55],
             ['40%', '62%', '100vw', 0.5],
@@ -454,7 +487,7 @@ export default function Hero({ start }) {
           ))}
         </div>
 
-        <FinaleBackdrop className="invisible" />
+        <FinaleBackdrop className="opacity-0" />
         <div className="pointer-events-none absolute inset-0 z-[5] bg-[radial-gradient(85%_75%_at_50%_45%,transparent_45%,rgb(0_0_0/0.65))]" />
 
         <IntroUI onExplore={explore} />

@@ -1,8 +1,8 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../../lib/gsap'
-import { LogoMark } from '../ui/Logo'
+import { LogoBadge } from '../ui/Logo'
 
-/** ≤1.5s gold logo draw + lantern glow. Click "Skip" (or anywhere) to jump ahead. */
+/** ≤1.5s: the gold emblem settles in with a lantern glow. Click "Skip" (or anywhere) to jump ahead. */
 export default function Preloader({ onDone }) {
   const root = useRef(null)
   const tl = useRef(null)
@@ -17,11 +17,8 @@ export default function Preloader({ onDone }) {
       }
       tl.current = gsap
         .timeline({ defaults: { ease: 'power3.out' } })
-        .set(q('.logo-stroke'), { drawSVG: '0%' })
-        .set(q('.logo-fill'), { autoAlpha: 0, scale: 0.9, transformOrigin: '50% 80%' })
         .to(q('.pre-glow'), { autoAlpha: 1, scale: 1, duration: 1.1 }, 0)
-        .to(q('.logo-stroke'), { drawSVG: '100%', duration: 0.9, stagger: 0.08, ease: 'power2.inOut' }, 0)
-        .to(q('.logo-fill'), { autoAlpha: 1, scale: 1, duration: 0.6 }, 0.55)
+        .from(q('.pre-logo'), { autoAlpha: 0, scale: 0.82, rotate: -10, duration: 1, ease: 'expo.out' }, 0.05)
         .from(q('.pre-word'), { yPercent: 110, duration: 0.8, stagger: 0.08, ease: 'expo.out' }, 0.4)
         .from(q('.pre-bar'), { scaleX: 0, duration: 1.15, ease: 'power2.inOut' }, 0)
         .to(root.current, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.75, ease: 'expo.inOut' }, 1.15)
@@ -44,10 +41,10 @@ export default function Preloader({ onDone }) {
     >
       <div className="pattern-overlay absolute inset-0 opacity-[0.04]" />
       <div className="relative flex flex-col items-center">
-        <div className="pre-glow invisible absolute left-1/2 top-12 h-72 w-72 -translate-x-1/2 -translate-y-1/2 scale-50 rounded-full bg-[radial-gradient(closest-side,rgb(246_214_130/0.35),transparent)] opacity-0" />
-        <LogoMark className="relative h-24 w-24" />
+        <div className="pre-glow invisible absolute left-1/2 top-20 h-80 w-80 -translate-x-1/2 -translate-y-1/2 scale-50 rounded-full bg-[radial-gradient(closest-side,rgb(246_214_130/0.35),transparent)] opacity-0" />
+        <LogoBadge decorative priority sizes="160px" className="pre-logo relative h-36 w-36 sm:h-40 sm:w-40" />
         <div className="mt-6 overflow-hidden">
-          <p className="pre-word font-display text-4xl font-semibold text-cream-50">Al Balaagh</p>
+          <p className="pre-word text-grad-gold pr-[0.04em] font-display text-4xl font-semibold">Al Balaagh</p>
         </div>
         <div className="overflow-hidden">
           <p className="pre-word mt-1 text-[0.65rem] tracking-[0.5em] text-gold-200">TRAVELS</p>
