@@ -102,7 +102,9 @@ export default function WindowScene() {
         >
           {/* the opening */}
           {/* glow is a box-shadow (painted once), not a drop-shadow filter re-run as the window scales */}
-          <div className="relative isolate h-full w-full overflow-hidden rounded-[46%/27%] bg-ink-950 shadow-[0_0_0_1.5px_rgb(230_194_133/0.7)] lg:shadow-[0_0_0_1.5px_rgb(230_194_133/0.7),0_0_14px_rgb(200_150_62/0.4)]">
+          {/* desktop corners are true circles: the browser clips those directly, while an elliptical corner
+              needs a GPU mask that was redrawn at the full zoom on a fast scroll back up */}
+          <div className="relative isolate h-full w-full overflow-hidden rounded-[46%/27%] lg:rounded-[min(11.6vw,178px)] bg-ink-950 shadow-[0_0_0_1.5px_rgb(230_194_133/0.7)] lg:shadow-[0_0_0_1.5px_rgb(230_194_133/0.7),0_0_14px_rgb(200_150_62/0.4)]">
             <div className="h-door-view absolute inset-0">
               <WindowView />
               {/* warm grade so the photo sits in the palette */}
