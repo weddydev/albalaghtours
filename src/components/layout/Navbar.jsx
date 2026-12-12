@@ -34,7 +34,8 @@ function MegaMenu({ open, onClose, panelRef }) {
           className="mm-item group relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[22px] border border-gold-400/30 p-6"
         >
           <div className="absolute inset-0 -z-10 transition-transform duration-700 group-hover:scale-105">
-            <ServiceArt service={featured} rays />
+            {/* client photo (London): it has no "-rays" copy */}
+            <ServiceArt service={featured} />
           </div>
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink-950 via-ink-950/60 to-transparent" />
           <span className="text-[0.62rem] uppercase tracking-[0.22em] text-gold-200">Featured</span>
