@@ -37,7 +37,7 @@ export const seoLinks = [
       'Hajj 2027 from Hyderabad with platinum Indian dining, unlimited laundry, a premium Hajj kit, Riyazul Jannah permits and private buses through the 5 days of Hajj.',
     teaser: 'Private buses through the days of Hajj, Indian dining, laundry and Ziyarath.',
     icon: 'mosque',
-    image: '/images/packages/hajj-premium.webp',
+    image: '/images/hajj-umrah/hajj-2026-mina.webp', // client's own photo (Mina tents) — swapped with the Hajj & Umrah service
   },
   {
     slug: 'travel-agency-in-hyderabad',

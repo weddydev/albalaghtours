@@ -128,7 +128,7 @@ const PAGES = [
     heading: { lines: ['Hajj 2027', 'from Hyderabad'], accent: 1 },
     intro:
       'Hajj 2027 with the care that makes the days easier — Indian meals, unlimited laundry, a premium Hajj kit, Ziyarath and private buses through the 5 days of Hajj.',
-    image: '/images/packages/hajj-premium.webp',
+    image: '/images/hajj-umrah/hajj-2026-mina.webp', // client's own photo (Mina tents) — swapped with the Hajj & Umrah service
     tone: 'sand',
     icon: 'mosque',
     motif: 'kaaba',

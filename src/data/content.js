@@ -108,7 +108,7 @@ const SERVICE_LIST = [
     icon: 'kaaba',
     motif: 'kaaba',
     tone: 'night',
-    image: '/images/hajj-umrah/hajj-2026-mina.webp', // client's own photo (Mina tents), from public/images/hajj-umrah/hajj2026.jpeg
+    image: '/images/packages/hajj-premium.webp', // client's own photo (Kaaba at night) — swapped with the Hajj 2027 SEO page
     kicker: 'Hajj 2027 · Ziyarath Special Umrah',
     heading: { lines: ['Hajj &', 'Umrah'], accent: 1 },
     intro:
