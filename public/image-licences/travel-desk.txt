@@ -1,0 +1,43 @@
+IMAGE LICENCE RECORD
+====================
+Used on this website as : /images/free/travel-desk.webp (resized and cropped)
+Shows                   : Globe by a window
+Original title          : THE REMEDY IS TRAVEL (Unsplash).jpg
+Author                  : Andrew Neel
+Licence                 : CC0 1.0 (public domain dedication)
+Licence text            : https://creativecommons.org/publicdomain/zero/1.0/
+Source page             : https://commons.wikimedia.org/wiki/File:THE_REMEDY_IS_TRAVEL_(Unsplash).jpg
+Permanent version       : https://commons.wikimedia.org/w/index.php?oldid=897929177
+First published on      : Unsplash, under its CC0 licence of that time (archived April–May 2017)
+Uploaded to Commons     : 2017-08-20T08:45:42Z
+Original file           : https://upload.wikimedia.org/wikipedia/commons/0/0a/THE_REMEDY_IS_TRAVEL_%28Unsplash%29.jpg
+Original size           : 5597 x 3731 px, 8794452 bytes
+SHA-1 of the original   : 994622fa4ce7275a33e652b524b881d2ae21a4d6
+Licence checked on      : 2026-12-23
+
+COPY OF THE SOURCE PAGE TEXT (revision 897929177, 2024-07-13T11:40:21Z)
+----------------------------------------------------------------------
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=North Carolina, United States}}
+|date=2017-01-01
+|source=https://unsplash.com/photos/K7JEYFDictM
+{{Wayback|url=https%3A//unsplash.com/photos/K7JEYFDictM|date=20170429093457}}
+{{Wayback|title=Image|url=https%3A//images.unsplash.com/photo-1483247416020-58799b6de4c1|date=20170508021436}}
+|author=Andrew Neel [https://unsplash.com/@andrewtneel andrewtneel]
+|permission=
+|other versions=
+|other_fields=
+  {{information field|name=Unsplash title|value=THE REMEDY IS TRAVEL}}
+  {{information field|name=Unsplash description|value=A cream colored globe of the Earth sits in a in a completely white room}}
+  {{information field|name=Place|value=North Carolina, United States}}
+}}
+{{camera location|35.7595731|-79.0192997}}
+
+=={{int:license-header}}==
+{{Unsplash}}
+
+
+[[Category:Images from Unsplash (review needed)]]
+[[Category:Images uploaded by Fæ]]
+[[Category:Chatham County, North Carolina]]

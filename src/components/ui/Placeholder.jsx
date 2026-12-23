@@ -3,7 +3,7 @@ import { useId } from 'react'
 /* Generic elegant scene: warm dusk gradient, low sun, layered hills and a small plane. */
 function GenericScene({ id, tone = 'emerald', label }) {
   const tones = {
-    emerald: ['#1a130e', '#33241a', '#6b4a2a'],
+    emerald: ['#1a130e', '#4a3425', '#6b4a2a'],
     dusk: ['#1a120c', '#3b2a22', '#b07a4a'],
     sand: ['#1a140c', '#5a4126', '#c8995a'],
     sky: ['#1a120c', '#5a3f28', '#cdb48a'],

@@ -146,6 +146,9 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {brand.name}. All rights reserved.
           </p>
+          <Link to="/image-credits" className="inline-flex min-h-[40px] items-center underline-offset-4 transition hover:text-cream-100 hover:underline">
+            Image credits &amp; licences
+          </Link>
           <p>Mehdipatnam, Hyderabad · {contact.branch.area}, {contact.branch.city}</p>
         </div>
       </div>

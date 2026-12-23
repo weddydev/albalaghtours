@@ -35,7 +35,7 @@ export default function NotFound() {
       <div className="absolute left-1/2 top-1/2 -z-10 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(200_150_62/0.2),transparent)]" />
       <div className="mx-auto grid w-full max-w-[1100px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
         <div className="relative mx-auto h-[420px] w-[300px]">
-          <ArchFrame className="h-full w-full" innerClassName="bg-[radial-gradient(80%_60%_at_50%_30%,#33241a,#17110d)]">
+          <ArchFrame className="h-full w-full" innerClassName="bg-[radial-gradient(80%_60%_at_50%_30%,#4a3425,#17110d)]">
             <div className="nf-reveal absolute inset-0 flex items-end justify-center pb-12">
               <p className="flex overflow-hidden font-display text-[8.5rem] font-semibold leading-none">
                 {['4', '0', '4'].map((d, i) => (

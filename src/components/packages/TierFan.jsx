@@ -8,11 +8,11 @@ import Icon from '../ui/Icon'
 
 const FALLBACKS = [
   'radial-gradient(90% 70% at 50% 25%, #4a3626 0%, #251a12 50%, #120c09 100%)',
-  'radial-gradient(90% 70% at 50% 25%, #6b4a2a 0%, #33241a 50%, #1a130e 100%)',
+  'radial-gradient(90% 70% at 50% 25%, #6b4a2a 0%, #4a3425 50%, #1a130e 100%)',
 ]
 // the two cards: holidays + pilgrimage
 const CARDS = [
-  { id: 'holiday', badge: 'Tailor-made', name: 'Holidays worldwide', image: '/images/services/holiday-santorini.webp', icon: 'palm', rays: true },
+  { id: 'holiday', badge: 'Tailor-made', name: 'Holidays worldwide', image: '/images/free/santorini.webp', icon: 'palm' },
   { id: 'pilgrimage', badge: 'Hajj 2027 · Umrah', name: 'Pilgrimage programmes', image: packages.umrah.image, icon: 'globe' },
 ]
 // final fan position for each card: [xPercent, rotation, y]

@@ -8,10 +8,10 @@ import { servicePath } from '../../data/content'
 
 /* Fallback backgrounds while /images/services/*.jpg are missing */
 export const TONES = {
-  night: 'radial-gradient(90% 70% at 70% 20%, #3a2a1e 0%, #1f1510 45%, #120c09 100%)',
-  sky: 'radial-gradient(90% 70% at 75% 15%, #6b4a2e 0%, #33241a 45%, #17110d 100%)',
+  night: 'radial-gradient(90% 70% at 70% 20%, #3a2a1e 0%, #2e2017 45%, #120c09 100%)',
+  sky: 'radial-gradient(90% 70% at 75% 15%, #6b4a2e 0%, #4a3425 45%, #17110d 100%)',
   dusk: 'radial-gradient(90% 70% at 70% 20%, #8a5a3e 0%, #3b2418 45%, #17110d 100%)',
-  emerald: 'radial-gradient(90% 70% at 70% 20%, #6b4a2a 0%, #33241a 45%, #1a130e 100%)',
+  emerald: 'radial-gradient(90% 70% at 70% 20%, #6b4a2a 0%, #4a3425 45%, #1a130e 100%)',
   sand: 'radial-gradient(90% 70% at 70% 20%, #9b7a45 0%, #4a3820 45%, #120d06 100%)',
 }
 

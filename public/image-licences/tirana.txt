@@ -1,0 +1,41 @@
+IMAGE LICENCE RECORD
+====================
+Used on this website as : /images/free/tirana.webp (resized and cropped)
+Shows                   : City centre, Tirana, Albania
+Original title          : Public Bus Transportion Tirana 2016.jpg
+Author                  : simmal (malsim on Flickr)
+Licence                 : CC0 1.0 (public domain dedication)
+Licence text            : https://creativecommons.org/publicdomain/zero/1.0/
+Source page             : https://commons.wikimedia.org/wiki/File:Public_Bus_Transportion_Tirana_2016.jpg
+Permanent version       : https://commons.wikimedia.org/w/index.php?oldid=1118923973
+First published on      : Flickr, under CC0 (confirmed by the Commons reviewer, 2018)
+Uploaded to Commons     : 2018-12-30T00:53:14Z
+Original file           : https://upload.wikimedia.org/wikipedia/commons/f/ff/Public_Bus_Transportion_Tirana_2016.jpg
+Original size           : 4968 x 3164 px, 3513012 bytes
+SHA-1 of the original   : 085202cbe9ca639aae7bc21cdbbad54c47bcb2c7
+Licence checked on      : 2026-12-23
+
+COPY OF THE SOURCE PAGE TEXT (revision 1118923973, 2025-11-20T14:09:13Z)
+----------------------------------------------------------------------
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=A formerly Dutch ''Van Hool new A330'' bus in Tirana.}}
+|date=2016-05-01
+|source=https://www.flickr.com/photos/67917089@N08/29548109873/in/photolist-M24MCe-MRbkU6-MRbjNP-MQGoct-MTbugE-LYxCP5-MSUy5y-MMwbVZ-MrwZPN-MqSAJf-MNzcxy-MEwBdu-MHfMpV-MozGt7-MozFRq-MozFtS-MHfKci-LT8WaL-MHfJxn-LT8VuN-MVAmXR-MRC4S9-MHfHSz-MozDeG-LTbfHc-LSZMrZ-MofXjs-MFVuKM-MFVtXe-LRQ3V1-MPimKB-LRPWoJ-MmVLqC-MFy5qg-MmVrcY-MmVmZj-MFxLP4-LRuPnM-LRtag8-MCRffG-MCRadC-LRpekQ-MNRkMM-MNRfCt-MNRb4Z-MFv7iv-MKJEuE-LRmtBF-MNJAye-MNJAqZ
+|author=Photo: simmal
+
+Flickr: https://www.flickr.com/photos/67917089@N08/
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{cc-zero}}
+
+{{FlickreviewR|status=passed|author=malsim|sourceurl=https://flickr.com/photos/67917089@N08/29548109873|reviewdate=2018-12-30 00:53:24|reviewlicense=cc-zero|reviewer=FlickreviewR 2}}
+
+[[Category:Skanderbeg Square (Tirana) in 2016]]
+[[Category:Buses in Tirana]]
+[[Category:Van Hool NewA330]]
+[[Category:Number 13 on buses]]
+[[Category:Number 4129 on vehicles]]

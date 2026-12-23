@@ -3,7 +3,7 @@ import { gsap } from '../../lib/gsap'
 import Dialog from './Dialog'
 import Icon from './Icon'
 
-const FALLBACK = 'radial-gradient(90% 80% at 50% 25%, #6b4a2a 0%, #33241a 45%, #1a130e 100%)'
+const FALLBACK = 'radial-gradient(90% 80% at 50% 25%, #6b4a2a 0%, #4a3425 45%, #1a130e 100%)'
 
 /**
  * Full-screen photo viewer: ← / → keys, prev / next buttons, horizontal swipe, counter + caption.

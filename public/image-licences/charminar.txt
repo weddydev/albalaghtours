@@ -1,0 +1,33 @@
+IMAGE LICENCE RECORD
+====================
+Used on this website as : /images/free/charminar.webp (resized and cropped)
+Shows                   : Charminar, Hyderabad
+Original title          : Charminar February 2026.jpg
+Author                  : Dudva
+Licence                 : CC0 1.0 (public domain dedication)
+Licence text            : https://creativecommons.org/publicdomain/zero/1.0/
+Source page             : https://commons.wikimedia.org/wiki/File:Charminar_February_2026.jpg
+Permanent version       : https://commons.wikimedia.org/w/index.php?oldid=1297735999
+Uploaded to Commons     : 2026-06-30T10:56:53Z
+Original file           : https://upload.wikimedia.org/wikipedia/commons/9/90/Charminar_February_2026.jpg
+Original size           : 2309 x 3642 px, 1956648 bytes
+SHA-1 of the original   : 80cb12b67f23b86795ab8ce847ac6e4ce979e831
+Licence checked on      : 2026-12-23
+
+COPY OF THE SOURCE PAGE TEXT (revision 1297735999, 2026-11-08T12:28:16Z)
+----------------------------------------------------------------------
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Charminar in Hyderabad}}
+|date=2026-02-17
+|source={{own}}
+|author=[[User:Dudva|Dudva]]
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{self|cc-zero}}
+
+[[Category:February 2026 in India]]
+[[Category:Charminar]]

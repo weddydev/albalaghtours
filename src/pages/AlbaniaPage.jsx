@@ -19,7 +19,7 @@ import AfterFirstPaint from '../components/ui/AfterFirstPaint'
 import FlyerShowcase from '../components/ui/FlyerShowcase'
 
 const SERVICE = serviceBySlug['albania-work-visa']
-const GALLERY_FALLBACK = 'radial-gradient(90% 70% at 60% 20%, #6b4a2a 0%, #33241a 45%, #1a130e 100%)'
+const GALLERY_FALLBACK = 'radial-gradient(90% 70% at 60% 20%, #6b4a2a 0%, #4a3425 45%, #1a130e 100%)'
 
 /** "Why Albania": glass cards that rise in and light their icon on hover. */
 function WhyAlbania() {

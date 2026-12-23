@@ -82,7 +82,7 @@ export default function DistanceScale() {
           )
           track.querySelectorAll('.ds-pin').forEach((pin) => {
             const at = parseFloat(pin.dataset.at)
-            tl.fromTo(pin.querySelector('.ds-dot'), { backgroundColor: '#1f1510', color: '#e6c285' }, { backgroundColor: '#e6c285', color: '#1f1510', duration: 0.04 }, at)
+            tl.fromTo(pin.querySelector('.ds-dot'), { backgroundColor: '#2e2017', color: '#e6c285' }, { backgroundColor: '#e6c285', color: '#2e2017', duration: 0.04 }, at)
             const name = pin.querySelector('.ds-name')
             if (name) tl.fromTo(name, { autoAlpha: 0.35, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.06 }, at)
           })

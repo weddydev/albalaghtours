@@ -1,0 +1,33 @@
+IMAGE LICENCE RECORD
+====================
+Used on this website as : /images/free/makkah.webp (resized and cropped)
+Shows                   : The Kaaba, Masjid al-Haram, Makkah
+Original title          : Kiblat-online.jpg
+Author                  : Qibla-direction
+Licence                 : CC0 1.0 (public domain dedication)
+Licence text            : https://creativecommons.org/publicdomain/zero/1.0/
+Source page             : https://commons.wikimedia.org/wiki/File:Kiblat-online.jpg
+Permanent version       : https://commons.wikimedia.org/w/index.php?oldid=1197541251
+Uploaded to Commons     : 2024-04-26T19:36:55Z
+Original file           : https://upload.wikimedia.org/wikipedia/commons/1/10/Kiblat-online.jpg
+Original size           : 4032 x 3024 px, 1738983 bytes
+SHA-1 of the original   : fb36f961a4da44c823c05dccda21ef5fa1198c4e
+Licence checked on      : 2026-12-23
+
+COPY OF THE SOURCE PAGE TEXT (revision 1197541251, 2026-04-15T00:42:52Z)
+----------------------------------------------------------------------
+=={{int:filedesc}}==
+{{Information
+|description=
+|date=2024-01-25 14:49:21
+|source={{own}}
+|author=[[User:Qibla-direction|Qibla-direction]]
+|permission=
+|other versions=
+}}
+{{Location|21.422267|39.826778|heading:331.5047607421875}}
+
+=={{int:license-header}}==
+{{self|cc-zero}}
+
+[[Category:Kaaba]]

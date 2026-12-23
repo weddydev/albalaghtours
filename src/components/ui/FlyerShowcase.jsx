@@ -7,7 +7,7 @@ import Photo from './Photo'
 import Icon from './Icon'
 import Lightbox from './Lightbox'
 
-const FALLBACK = 'radial-gradient(90% 70% at 50% 25%, #6b4a2a 0%, #33241a 45%, #1a130e 100%)'
+const FALLBACK = 'radial-gradient(90% 70% at 50% 25%, #6b4a2a 0%, #4a3425 45%, #1a130e 100%)'
 
 /**
  * One flyer: the whole poster (never cropped — it carries text) centred on a soft, blurred

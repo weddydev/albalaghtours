@@ -8,7 +8,7 @@ import Icon from '../ui/Icon'
 
 const FALLBACKS = [
   'radial-gradient(90% 70% at 60% 25%, #6b5a3a 0%, #2a2216 50%, #0a0805 100%)',
-  'radial-gradient(90% 70% at 60% 25%, #6b4a2a 0%, #33241a 45%, #1a130e 100%)',
+  'radial-gradient(90% 70% at 60% 25%, #6b4a2a 0%, #4a3425 45%, #1a130e 100%)',
 ]
 
 /** Contact page: office photos in arches beside the Hyderabad address, phones and map link. */

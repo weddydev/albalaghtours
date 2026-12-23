@@ -51,7 +51,7 @@ export default function ServiceHero({ service }) {
 
   return (
     <section ref={root} aria-labelledby="service-title" className="relative isolate overflow-hidden pb-16 pt-28 sm:pt-32 lg:flex lg:min-h-[86vh] lg:items-center lg:pb-20 lg:pt-36">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_75%_40%,rgb(200_150_62/0.22),transparent_70%),radial-gradient(45%_45%_at_0%_70%,rgb(51_36_26/0.6),transparent_70%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_75%_40%,rgb(200_150_62/0.22),transparent_70%),radial-gradient(45%_45%_at_0%_70%,rgb(74_52_37/0.6),transparent_70%)]" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-b from-transparent to-ink-900" />
       <div className="pattern-overlay absolute inset-0 -z-10 opacity-[0.04]" />
 

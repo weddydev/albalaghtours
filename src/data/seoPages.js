@@ -436,7 +436,7 @@ const PAGES = [
     heading: { lines: ['Holiday Packages', 'from Hyderabad'], accent: 1 },
     intro:
       'Dubai, Türkiye, the Maldives, Thailand, Malaysia & Singapore, Azerbaijan and Europe — holidays from Hyderabad with flights, hotels, visas and sightseeing in one plan.',
-    image: '/images/destinations/maldives.webp',
+    image: '/images/free/maldives.webp',
     tone: 'sky',
     icon: 'palm',
     motif: 'palm',

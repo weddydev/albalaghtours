@@ -67,7 +67,7 @@ export const seoLinks = [
       'Tailor-made holidays from Hyderabad to Dubai, Türkiye, the Maldives, Thailand, Malaysia & Singapore, Azerbaijan and Europe — flights, hotels, visas and sightseeing in one plan.',
     teaser: 'Dubai, Türkiye, the Maldives, Thailand, Europe and more — planned end to end.',
     icon: 'palm',
-    image: '/images/destinations/maldives.webp',
+    image: '/images/free/maldives.webp',
   },
 ]
 export const seoLinkBySlug = Object.fromEntries(seoLinks.map((p) => [p.slug, p]))
@@ -199,6 +199,13 @@ const STATIC = {
     og: 'albania-work-visa',
     crumb: 'Albania Work Visa',
     priority: 0.6,
+  },
+  '/image-credits': {
+    title: 'Image Credits & Licences',
+    description: 'Source, author and licence record for every free-licence photo used on the Al Balaagh Travels website.',
+    og: 'home',
+    crumb: 'Image Credits',
+    priority: 0.1,
   },
 }
 

@@ -50,8 +50,8 @@ export default function RiderScene({ className = '' }) {
       <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" className="h-[170px] w-full sm:h-[220px] lg:aspect-[4/1] lg:h-auto lg:max-h-[380px]">
         <defs>
           <linearGradient id="rs-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0.35" stopColor="#33241a" stopOpacity="0" />
-            <stop offset="1" stopColor="#33241a" stopOpacity="0.55" />
+            <stop offset="0.35" stopColor="#4a3425" stopOpacity="0" />
+            <stop offset="1" stopColor="#4a3425" stopOpacity="0.55" />
           </linearGradient>
           <radialGradient id="rs-sun" cx="0.5" cy="0.5" r="0.5">
             <stop offset="0" stopColor="#eed39a" stopOpacity="0.55" />
@@ -114,7 +114,7 @@ export default function RiderScene({ className = '' }) {
             <rect x="-8" y="-104" width="56" height="6" fill={RED} />
             <path d="M6 -122v-6h28v6" fill="none" stroke={GOLD} strokeWidth="2" />
             {/* scooter */}
-            <path d="M4 -24C2 -48 22 -60 58 -58L84 -50C92 -40 100 -34 118 -34H134L128 -24z" fill="#33241a" stroke={GOLD} strokeWidth="2.2" strokeLinejoin="round" />
+            <path d="M4 -24C2 -48 22 -60 58 -58L84 -50C92 -40 100 -34 118 -34H134L128 -24z" fill="#4a3425" stroke={GOLD} strokeWidth="2.2" strokeLinejoin="round" />
             <path d="M58 -30H122" stroke={GOLD} strokeWidth="3" strokeLinecap="round" />
             <path d="M126 -32L150 -94" stroke={GOLD} strokeWidth="5" strokeLinecap="round" />
             <path d="M128 -34C140 -42 146 -62 148 -86" fill="none" stroke="#e6c285" strokeWidth="2" />
@@ -129,7 +129,7 @@ export default function RiderScene({ className = '' }) {
               <path d="M56 -62L96 -60 112 -36" strokeWidth="9" stroke="#8a6526" />
               <path d="M110 -34h12" strokeWidth="6" stroke="#17110d" />
             </g>
-            <circle cx="86" cy="-120" r="14" fill="#33241a" stroke={GOLD} strokeWidth="2.4" />
+            <circle cx="86" cy="-120" r="14" fill="#4a3425" stroke={GOLD} strokeWidth="2.4" />
             <path d="M88 -126a12 12 0 0 1 11 9" fill="none" stroke="#eed39a" strokeWidth="3" strokeLinecap="round" />
           </g>
           {/* wheels */}

@@ -10,7 +10,7 @@ import Dialog from '../ui/Dialog'
 import Lightbox from '../ui/Lightbox'
 
 const FALLBACKS = [
-  'radial-gradient(90% 70% at 50% 20%, #6b4a2a 0%, #33241a 45%, #1a130e 100%)',
+  'radial-gradient(90% 70% at 50% 20%, #6b4a2a 0%, #4a3425 45%, #1a130e 100%)',
   'radial-gradient(90% 70% at 50% 20%, #6b5a3a 0%, #2a2216 50%, #0a0805 100%)',
   'radial-gradient(90% 70% at 50% 20%, #4a3626 0%, #251a12 45%, #120c09 100%)',
 ]

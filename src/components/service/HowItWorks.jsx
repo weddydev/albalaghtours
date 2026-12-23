@@ -15,7 +15,7 @@ function Medallion({ n }) {
             <stop offset="1" stopColor="#a87b30" />
           </linearGradient>
         </defs>
-        <path d={ARCH} fill="#1f1510" stroke="#c8963e" strokeOpacity="0.5" strokeWidth="1.2" />
+        <path d={ARCH} fill="#2e2017" stroke="#c8963e" strokeOpacity="0.5" strokeWidth="1.2" />
         <path className="hw-lit" d={ARCH} fill={`url(#hw-g-${n})`} opacity="0" />
       </svg>
       <span className="hw-num relative mt-4 font-display text-3xl font-semibold text-gold-200">{n}</span>
@@ -45,7 +45,7 @@ export default function HowItWorks({ service }) {
         medals.forEach((m, i) => {
           const at = (i / (medals.length - 1)) * 3 - 0.05
           tl.to(m.querySelector('.hw-lit'), { opacity: 1, duration: 0.25 }, Math.max(0, at))
-            .to(m.querySelector('.hw-num'), { color: '#1f1510', duration: 0.25 }, Math.max(0, at))
+            .to(m.querySelector('.hw-num'), { color: '#2e2017', duration: 0.25 }, Math.max(0, at))
             .fromTo(m.querySelectorAll('.hw-copy > *'), { autoAlpha: 0.25, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.05 }, Math.max(0, at))
         })
       }

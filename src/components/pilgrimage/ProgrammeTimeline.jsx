@@ -16,7 +16,7 @@ export default function ProgrammeTimeline({ steps, label = 'Step', icon = 'bus' 
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: reduce)', () => {
         gsap.set(q('.pt-lit'), { opacity: 1 })
-        gsap.set(q('.pt-num'), { color: '#1f1510' })
+        gsap.set(q('.pt-num'), { color: '#2e2017' })
       })
       mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 1024px)' }, (ctx) => {
         if (!ctx.conditions.motion) return
@@ -30,7 +30,7 @@ export default function ProgrammeTimeline({ steps, label = 'Step', icon = 'bus' 
           const at = Math.max(0, (i / Math.max(1, items.length - 1)) * 3 - 0.08)
           const card = item.querySelector('.pt-card')
           tl.to(item.querySelector('.pt-lit'), { opacity: 1, duration: 0.2 }, at)
-            .to(item.querySelector('.pt-num'), { color: '#1f1510', duration: 0.2 }, at)
+            .to(item.querySelector('.pt-num'), { color: '#2e2017', duration: 0.2 }, at)
             .fromTo(card, { autoAlpha: 0.35, x: ctx.conditions.desktop && card.dataset.side === 'left' ? -18 : 18 }, { autoAlpha: 1, x: 0, duration: 0.3 }, at)
         })
       })

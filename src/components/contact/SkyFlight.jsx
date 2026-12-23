@@ -27,7 +27,7 @@ function Plane({ lights = false }) {
       <rect x="-3" y="18" width="9" height="4" rx="2" fill="#c8963e" />
       <path d="M38 0C38 -3 33 -4.8 27 -4.8L-28 -4C-33 -3.6 -35 -2 -35 0C-35 2 -33 3.6 -28 4L27 4.8C33 4.8 38 3 38 0Z" fill="#f8f1e4" stroke="#a87b30" strokeWidth="0.8" />
       <path d="M-28 0H24" stroke="#c8963e" strokeWidth="1.2" strokeLinecap="round" />
-      <path d="M31 -2.6C34 -2 35.5 -1 35.8 0C35.5 1 34 2 31 2.6Z" fill="#33241a" />
+      <path d="M31 -2.6C34 -2 35.5 -1 35.8 0C35.5 1 34 2 31 2.6Z" fill="#4a3425" />
       {lights && (
         <>
           <circle className="sf-blink" cx="-11" cy="-36" r="2" fill="#ff5a4e" />
@@ -100,7 +100,7 @@ export default function SkyFlight({ className = '' }) {
           </clipPath>
           <linearGradient id="sf-sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#120c09" />
-            <stop offset="0.38" stopColor="#33241a" />
+            <stop offset="0.38" stopColor="#4a3425" />
             <stop offset="0.66" stopColor="#7e5c24" />
             <stop offset="0.88" stopColor="#d9a84e" />
             <stop offset="1" stopColor="#f3e2bf" />

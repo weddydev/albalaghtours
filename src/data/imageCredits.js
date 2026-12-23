@@ -1,0 +1,167 @@
+/*
+ * IMAGE CREDITS — every free-licence photo on the site, shown on /image-credits (linked in the footer).
+ * Only CC0 / public domain photos are used: no fee, no credit required, and the release is permanent.
+ * `permalink` is the exact version of the source page that was checked, `sha1` identifies the original
+ * file, and `record` is our saved copy of that page (public/image-licences).
+ * Adding a photo? Check its licence on the source page, then add an entry and a record here.
+ */
+export const imageCredits = [
+  {
+    file: '/images/free/dubai.webp',
+    shows: 'Dubai skyline, just before sunset',
+    title: 'Dubai 2010.JPG',
+    author: 'Paul Wilhelm',
+    license: 'Public domain (released by the author)',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-self',
+    source: 'https://commons.wikimedia.org/wiki/File:Dubai_2010.JPG',
+    permalink: 'https://commons.wikimedia.org/w/index.php?oldid=1257454475',
+    published: '2010-01-03',
+    checked: '2026-12-23',
+    sha1: '716c92949daf44a0602f2180e4e2ccafb84f3415',
+    record: '/image-licences/dubai.txt'
+  },
+  {
+    file: '/images/free/maldives.webp',
+    shows: 'Gangehi island, Maldives',
+    title: 'Gangehi, Maldives (Unsplash).jpg',
+    author: 'Dion Tavenier',
+    license: 'CC0 1.0 (public domain dedication)',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Gangehi,_Maldives_(Unsplash).jpg',
+    permalink: 'https://commons.wikimedia.org/w/index.php?oldid=1131349844',
+    via: 'Unsplash, under its CC0 licence of that time (archived April–May 2017)',
+    published: '2017-09-08',
+    checked: '2026-12-23',
+    sha1: '8ef7a845294fcd9d5d3d589e9e5bd778a64b6d1b',
+    record: '/image-licences/maldives.txt'
+  },
+  {
+    file: '/images/free/thailand.webp',
+    shows: 'Maya Bay, Phi Phi Islands, Thailand',
+    title: 'Maya Bay Thailand.jpg',
+    author: 'Entropy1963',
+    license: 'Public domain (released by the author)',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-self',
+    source: 'https://commons.wikimedia.org/wiki/File:Maya_Bay_Thailand.jpg',
+    permalink: 'https://commons.wikimedia.org/w/index.php?oldid=1268394317',
+    published: '2011-02-10',
+    checked: '2026-12-23',
+    sha1: 'd69fccf028af7fc5e2b05d77e037299074b8e3ff',
+    record: '/image-licences/thailand.txt'
+  },
+  {
+    file: '/images/free/singapore.webp',
+    shows: 'Singapore skyline',
+    title: 'Skyline of Singapore Central Business District 20250903.jpg',
+    author: 'DvTor8303',
+    license: 'CC0 1.0 (public domain dedication)',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Skyline_of_Singapore_Central_Business_District_20250903.jpg',
+    permalink: 'https://commons.wikimedia.org/w/index.php?oldid=1184549267',
+    published: '2025-09-15',
+    checked: '2026-12-23',
+    sha1: '8647006ad3410fffe9160301d0f4fa7a6668777c',
+    record: '/image-licences/singapore.txt'
+  },
+  {
+    file: '/images/free/baku.webp',
+    shows: 'Maiden Tower, Baku, Azerbaijan',
+    title: 'Maidens tower baku.jpg',
+    author: 'Самый древний',
+    license: 'Public domain (released by the author)',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-self',
+    source: 'https://commons.wikimedia.org/wiki/File:Maidens_tower_baku.jpg',
+    permalink: 'https://commons.wikimedia.org/w/index.php?oldid=1081072712',
+    published: '2009-06-24',
+    checked: '2026-12-23',
+    sha1: '667e99c9cb41cf1ae153b94ed6c68ea6a60f4db7',
+    record: '/image-licences/baku.txt'
+  },
+  {
+    file: '/images/free/turkiye.webp',
+    shows: 'Hot-air balloons over Cappadocia, Türkiye',
+    title: 'Aerial view of Cappadocia from hot air balloon 64.jpg',
+    author: 'Netha Hussain',
+    license: 'CC0 1.0 (public domain dedication)',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Cappadocia_from_hot_air_balloon_64.jpg',
+    permalink: 'https://commons.wikimedia.org/w/index.php?oldid=1185733989',
+    published: '2022-12-09',
+    checked: '2026-12-23',
+    sha1: 'a9f7cbfd6f7ef1b6a06bc3ee0e8245a247efd6d4',
+    record: '/image-licences/turkiye.txt'
+  },
+  {
+    file: '/images/free/santorini.webp',
+    shows: 'Terrace over the sea, Santorini, Greece',
+    title: 'Island Greece Santorini Flowers Blue Travel Sea.jpg',
+    author: 'contact1435',
+    license: 'CC0 1.0 (public domain dedication)',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Island_Greece_Santorini_Flowers_Blue_Travel_Sea.jpg',
+    permalink: 'https://commons.wikimedia.org/w/index.php?oldid=1181313161',
+    via: 'Pixabay, under CC0 (confirmed by a Commons reviewer, 2019)',
+    published: '2018-07-22',
+    checked: '2026-12-23',
+    sha1: '04097ca4b562209eb8735775c5ff63b730758f79',
+    record: '/image-licences/santorini.txt'
+  },
+  {
+    file: '/images/free/makkah.webp',
+    shows: 'The Kaaba, Masjid al-Haram, Makkah',
+    title: 'Kiblat-online.jpg',
+    author: 'Qibla-direction',
+    license: 'CC0 1.0 (public domain dedication)',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Kiblat-online.jpg',
+    permalink: 'https://commons.wikimedia.org/w/index.php?oldid=1197541251',
+    published: '2024-04-26',
+    checked: '2026-12-23',
+    sha1: 'fb36f961a4da44c823c05dccda21ef5fa1198c4e',
+    record: '/image-licences/makkah.txt'
+  },
+  {
+    file: '/images/free/tirana.webp',
+    shows: 'City centre, Tirana, Albania',
+    title: 'Public Bus Transportion Tirana 2016.jpg',
+    author: 'simmal (malsim on Flickr)',
+    license: 'CC0 1.0 (public domain dedication)',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Public_Bus_Transportion_Tirana_2016.jpg',
+    permalink: 'https://commons.wikimedia.org/w/index.php?oldid=1118923973',
+    via: 'Flickr, under CC0 (confirmed by the Commons reviewer, 2018)',
+    published: '2018-12-30',
+    checked: '2026-12-23',
+    sha1: '085202cbe9ca639aae7bc21cdbbad54c47bcb2c7',
+    record: '/image-licences/tirana.txt'
+  },
+  {
+    file: '/images/free/charminar.webp',
+    shows: 'Charminar, Hyderabad',
+    title: 'Charminar February 2026.jpg',
+    author: 'Dudva',
+    license: 'CC0 1.0 (public domain dedication)',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Charminar_February_2026.jpg',
+    permalink: 'https://commons.wikimedia.org/w/index.php?oldid=1297735999',
+    published: '2026-06-30',
+    checked: '2026-12-23',
+    sha1: '80cb12b67f23b86795ab8ce847ac6e4ce979e831',
+    record: '/image-licences/charminar.txt'
+  },
+  {
+    file: '/images/free/travel-desk.webp',
+    shows: 'Globe by a window',
+    title: 'THE REMEDY IS TRAVEL (Unsplash).jpg',
+    author: 'Andrew Neel',
+    license: 'CC0 1.0 (public domain dedication)',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:THE_REMEDY_IS_TRAVEL_(Unsplash).jpg',
+    permalink: 'https://commons.wikimedia.org/w/index.php?oldid=897929177',
+    via: 'Unsplash, under its CC0 licence of that time (archived April–May 2017)',
+    published: '2017-08-20',
+    checked: '2026-12-23',
+    sha1: '994622fa4ce7275a33e652b524b881d2ae21a4d6',
+    record: '/image-licences/travel-desk.txt'
+  }
+]

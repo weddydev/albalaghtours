@@ -79,7 +79,7 @@ export default function DistanceRings() {
         ))}
         {/* Kaaba at the centre */}
         <g className="dr-core">
-          <circle cx={C} cy={C} r="26" fill="#1f1510" stroke="#e6c285" strokeWidth="1.2" />
+          <circle cx={C} cy={C} r="26" fill="#2e2017" stroke="#e6c285" strokeWidth="1.2" />
           <g transform={`translate(${C - 12} ${C - 12})`} fill="none" stroke="#eed39a" strokeWidth="1.4" strokeLinejoin="round">
             <path d="M4 8.5L12 5l8 3.5v10L12 22l-8-3.5z" />
             <path d="M4 8.5L12 12l8-3.5M12 12v10M4 11.5l8 3.5 8-3.5" />

@@ -14,6 +14,7 @@ const loaders = {
   contact: () => import('../pages/ContactPage'),
   albania: () => import('../pages/AlbaniaPage'),
   seo: () => import('../pages/SeoLandingPage'),
+  credits: () => import('../pages/ImageCreditsPage'),
 }
 
 const pending = new Map()
@@ -49,7 +50,7 @@ export function preloadRoute(key) {
 export function routeKey(pathname) {
   if (pathname.startsWith('/services/')) return 'service'
   if (seoLinkBySlug[pathname.slice(1)]) return 'seo' // Hyderabad landing pages
-  return { '/packages': 'packages', '/hotels': 'hotels', '/destinations': 'destinations', '/contact': 'contact', '/albania-work-visa': 'albania' }[pathname] ?? null
+  return { '/packages': 'packages', '/hotels': 'hotels', '/destinations': 'destinations', '/contact': 'contact', '/albania-work-visa': 'albania', '/image-credits': 'credits' }[pathname] ?? null
 }
 
 export const isRouteReady = (pathname) => {
@@ -97,3 +98,4 @@ export const DestinationsPage = routeComponent('destinations')
 export const ContactPage = routeComponent('contact')
 export const AlbaniaPage = routeComponent('albania')
 export const SeoLandingPage = routeComponent('seo')
+export const ImageCreditsPage = routeComponent('credits')

@@ -168,17 +168,17 @@
 /*
  * Palette — warm browns & candle gold.
  *   Candle Gold #C8963E (primary) · Altar Gold #D9A84E (accent / hover)
- *   Warm Cream #F3E9D8 (text) · Parchment #B9A88F (muted text)
- *   Page Brown #33241A (surface) · Chapel Brown #271A13 (background)
- *   Deep Brown #1F1510 (background 2) · Night #17110D (dark / overlays)
+ *   Warm Cream #F3E9D8 (text) · Parchment #D0C0A6 (muted text)
+ *   Page Brown #4A3425 (surface) · Chapel Brown #3A281C (background)
+ *   Deep Brown #2E2017 (background 2) · Night #17110D (dark / overlays)
  * Token names (ink / gold / jade / cream / mist) are kept so every component picks the palette up.
  */
 @theme {
   --color-ink-950: #17110d;
-  --color-ink-900: #1f1510;
-  --color-ink-800: #271a13;
-  --color-ink-700: #33241a;
-  --color-ink-600: #3d2c20;
+  --color-ink-900: #2e2017;
+  --color-ink-800: #3a281c;
+  --color-ink-700: #4a3425;
+  --color-ink-600: #5a4130;
 
   --color-gold-100: #f3e2bf;
   --color-gold-200: #e6c285;
@@ -200,8 +200,8 @@
   --color-cream-300: #d4bf9a;
 
   --color-mist-100: #f3e9d8;
-  --color-mist-300: #b9a88f;
-  --color-mist-500: #8c7c66;
+  --color-mist-300: #d0c0a6;
+  --color-mist-500: #ab9a81;
 
   /* Albania page only — small highlights, never a main colour */
   --color-alb-red: #b3171f;
@@ -279,14 +279,14 @@
    frame whenever anything behind it moves (scrolling, the hero scene, the fixed navbar over the
    page) and was a main source of jank on mid/low-end GPUs; at these opacities it looks the same. */
 .glass {
-  background: linear-gradient(160deg, rgb(45 32 23 / 0.93), rgb(31 21 16 / 0.95));
+  background: linear-gradient(160deg, rgb(66 47 34 / 0.93), rgb(46 32 23 / 0.95));
   border: 1px solid rgb(243 233 216 / 0.08);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.05),
     0 20px 60px -20px rgb(0 0 0 / 0.6);
 }
 .glass-strong {
-  background: linear-gradient(160deg, rgb(43 30 22 / 0.95), rgb(23 17 13 / 0.97));
+  background: linear-gradient(160deg, rgb(60 43 31 / 0.95), rgb(38 27 20 / 0.97));
   border: 1px solid rgb(243 233 216 / 0.1);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.06),
@@ -417,7 +417,7 @@
   background: transparent;
 }
 .field-select option {
-  background: #271a13;
+  background: #3a281c;
   color: #f3e9d8;
 }
 

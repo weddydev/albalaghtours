@@ -1,0 +1,33 @@
+IMAGE LICENCE RECORD
+====================
+Used on this website as : /images/free/thailand.webp (resized and cropped)
+Shows                   : Maya Bay, Phi Phi Islands, Thailand
+Original title          : Maya Bay Thailand.jpg
+Author                  : Entropy1963
+Licence                 : Public domain (released by the author)
+Licence text            : https://commons.wikimedia.org/wiki/Template:PD-self
+Source page             : https://commons.wikimedia.org/wiki/File:Maya_Bay_Thailand.jpg
+Permanent version       : https://commons.wikimedia.org/w/index.php?oldid=1268394317
+Uploaded to Commons     : 2011-02-10T10:47:10Z
+Original file           : https://upload.wikimedia.org/wikipedia/commons/5/5c/Maya_Bay_Thailand.jpg
+Original size           : 2592 x 1944 px, 3596188 bytes
+SHA-1 of the original   : d69fccf028af7fc5e2b05d77e037299074b8e3ff
+Licence checked on      : 2026-12-23
+
+COPY OF THE SOURCE PAGE TEXT (revision 1268394317, 2026-08-27T18:02:58Z)
+----------------------------------------------------------------------
+{{Information
+|Description    ={{en|1=Maya Bay, Phi Phi Ley island, Thailand. The location of the film "The Beach" with Leonardo DiCaprio}}
+|Source         ={{own}}
+|Author         =[[User:Entropy1963|Entropy1963]]
+|Date           ={{taken on|2007-03-11|location=Thailand}}
+|Permission     ={{PD-self}}
+|other_versions =
+}}
+{{location dec|7.678206|98.764957}}
+
+[[Category:Maya Bay]]
+[[Category:March 2007 in Thailand]]
+[[Category:Lagoons of Thailand]]
+[[Category:Limestone cliffs in Thailand]]
+[[Category:Taken with Canon Digital IXUS 500]]

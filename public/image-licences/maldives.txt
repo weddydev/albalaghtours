@@ -1,0 +1,44 @@
+IMAGE LICENCE RECORD
+====================
+Used on this website as : /images/free/maldives.webp (resized and cropped)
+Shows                   : Gangehi island, Maldives
+Original title          : Gangehi, Maldives (Unsplash).jpg
+Author                  : Dion Tavenier
+Licence                 : CC0 1.0 (public domain dedication)
+Licence text            : https://creativecommons.org/publicdomain/zero/1.0/
+Source page             : https://commons.wikimedia.org/wiki/File:Gangehi,_Maldives_(Unsplash).jpg
+Permanent version       : https://commons.wikimedia.org/w/index.php?oldid=1131349844
+First published on      : Unsplash, under its CC0 licence of that time (archived April–May 2017)
+Uploaded to Commons     : 2017-09-08T13:17:13Z
+Original file           : https://upload.wikimedia.org/wikipedia/commons/c/c7/Gangehi%2C_Maldives_%28Unsplash%29.jpg
+Original size           : 5120 x 2880 px, 9949894 bytes
+SHA-1 of the original   : 8ef7a845294fcd9d5d3d589e9e5bd778a64b6d1b
+Licence checked on      : 2026-12-23
+
+COPY OF THE SOURCE PAGE TEXT (revision 1131349844, 2025-12-15T05:28:10Z)
+----------------------------------------------------------------------
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Gangehi, Maldives}}
+|date=2016-07-01
+|source=https://unsplash.com/photos/h-Qb-9H6Big
+{{Wayback|title=Image|url=https%3A//images.unsplash.com/photo-1467377791767-c929b5dc9a23|date=20170424082021}}
+{{Wayback|title=Gallery|url=https%3A//unsplash.com/photos/h-Qb-9H6Big|date=20170424082042}}
+|author=Dion Tavenier [https://unsplash.com/@diotav diotav]
+|permission=
+|other versions=
+|other_fields=
+  {{information field|name=Unsplash title|value=None}}
+  {{information field|name=<abbr title='Tags in Unsplash'>Categories</abbr>|value=Nature}}
+  {{information field|name=EXIF|value=exposure_time: 1/4000 · make: Sony · iso: 125 · focal_length: 8.8 · aperture: 5.0 · model: DSC-RX100M3}}
+  {{information field|name=Place|value=Gangehi, Maldives}}
+}}
+{{camera location|4.2200227|72.7551555}}
+
+=={{int:license-header}}==
+{{Unsplash}}
+
+
+[[Category:Images from Unsplash (review needed)]]
+[[Category:Images uploaded by Fæ]]
+[[Category:Gangehi, Alif Alif]]

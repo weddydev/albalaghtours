@@ -31,7 +31,7 @@ export default function MapCard() {
     <div ref={root} className="glass-strong flex h-full flex-col overflow-hidden rounded-[32px] p-3">
       <div className="relative overflow-hidden rounded-[24px] bg-ink-950/70">
         <svg viewBox="0 0 400 300" className="h-auto w-full" role="img" aria-label="Illustrative map of our office location in Mehdipatnam">
-          <g fill="#33241a" opacity="0.6">
+          <g fill="#4a3425" opacity="0.6">
             {[
               [30, 30, 80, 50], [130, 20, 70, 60], [240, 26, 120, 44], [24, 112, 90, 56], [250, 100, 60, 70], [320, 96, 60, 60],
               [40, 210, 100, 60], [170, 200, 60, 70], [270, 210, 110, 60],
@@ -62,8 +62,8 @@ export default function MapCard() {
             <circle className="mc-ripple" r="14" fill="none" stroke="#e0b866" strokeWidth="1" />
             <g className="mc-pin">
               <path d="M0 0c-8-10-14-17-14-25a14 14 0 0128 0c0 8-6 15-14 25z" transform="translate(0 -2)" fill="#d9a84e" stroke="#f3e9d8" strokeWidth="1.5" />
-              <circle cy="-27" r="5" fill="#1f1510" />
-              <rect x="-38" y="-70" width="76" height="22" rx="11" fill="#1f1510" stroke="#c8963e" strokeOpacity="0.6" />
+              <circle cy="-27" r="5" fill="#2e2017" />
+              <rect x="-38" y="-70" width="76" height="22" rx="11" fill="#2e2017" stroke="#c8963e" strokeOpacity="0.6" />
               <text y="-55" textAnchor="middle" fontSize="12" fill="#f3e9d8" fontFamily="Cormorant Garamond, serif" fontStyle="italic">
                 Al Balaagh
               </text>

@@ -22,7 +22,7 @@ function Panel({ side }) {
   return (
     <div
       className={`wipe-${side} absolute inset-y-0 w-1/2 overflow-hidden ${left ? 'left-0' : 'right-0'}`}
-      style={{ background: `linear-gradient(${left ? 90 : 270}deg, #17110d 0%, #1f1510 60%, #2a1c14 100%)` }}
+      style={{ background: `linear-gradient(${left ? 90 : 270}deg, #17110d 0%, #2e2017 60%, #2a1c14 100%)` }}
     >
       <div className="pattern-overlay absolute inset-0 opacity-[0.05]" />
       <div

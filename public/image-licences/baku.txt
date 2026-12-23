@@ -1,0 +1,34 @@
+IMAGE LICENCE RECORD
+====================
+Used on this website as : /images/free/baku.webp (resized and cropped)
+Shows                   : Maiden Tower, Baku, Azerbaijan
+Original title          : Maidens tower baku.jpg
+Author                  : Самый древний
+Licence                 : Public domain (released by the author)
+Licence text            : https://commons.wikimedia.org/wiki/Template:PD-self
+Source page             : https://commons.wikimedia.org/wiki/File:Maidens_tower_baku.jpg
+Permanent version       : https://commons.wikimedia.org/w/index.php?oldid=1081072712
+Uploaded to Commons     : 2009-06-24T12:54:30Z
+Original file           : https://upload.wikimedia.org/wikipedia/commons/d/db/Maidens_tower_baku.jpg
+Original size           : 2301 x 2881 px, 1921103 bytes
+SHA-1 of the original   : 667e99c9cb41cf1ae153b94ed6c68ea6a60f4db7
+Licence checked on      : 2026-12-23
+
+COPY OF THE SOURCE PAGE TEXT (revision 1081072712, 2025-09-05T06:22:04Z)
+----------------------------------------------------------------------
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|1=maidens_tower_baku - by Masud Bin Davud 12th century}}
+|Source={{own}}
+|Author=[[User:Самый древний|Самый древний]]
+|Date=2009
+|Permission=
+|other_versions={{DerivativeVersions|azPortal.jpg|lastcorel3.jpg}}
+
+}}
+
+== {{int:license-header}} ==
+{{PD-self}}
+
+[[Category:Maiden Tower, Baku]]
+[[Category:Taken with Sony DSC-S730]]

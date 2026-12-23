@@ -1,0 +1,34 @@
+IMAGE LICENCE RECORD
+====================
+Used on this website as : /images/free/turkiye.webp (resized and cropped)
+Shows                   : Hot-air balloons over Cappadocia, Türkiye
+Original title          : Aerial view of Cappadocia from hot air balloon 64.jpg
+Author                  : Netha Hussain
+Licence                 : CC0 1.0 (public domain dedication)
+Licence text            : https://creativecommons.org/publicdomain/zero/1.0/
+Source page             : https://commons.wikimedia.org/wiki/File:Aerial_view_of_Cappadocia_from_hot_air_balloon_64.jpg
+Permanent version       : https://commons.wikimedia.org/w/index.php?oldid=1185733989
+Uploaded to Commons     : 2022-12-09T14:24:38Z
+Original file           : https://upload.wikimedia.org/wikipedia/commons/0/04/Aerial_view_of_Cappadocia_from_hot_air_balloon_64.jpg
+Original size           : 3648 x 2736 px, 2413574 bytes
+SHA-1 of the original   : a9f7cbfd6f7ef1b6a06bc3ee0e8245a247efd6d4
+Licence checked on      : 2026-12-23
+
+COPY OF THE SOURCE PAGE TEXT (revision 1185733989, 2026-03-23T16:41:48Z)
+----------------------------------------------------------------------
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Aerial view of Cappadocia from hot air balloon}}
+|date=2022-09-23 07:23:28
+|source={{own}}
+|author=[[User:Netha Hussain|Netha Hussain]]
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{self|cc-zero}}
+
+[[Category:Hot air balloons over Cappadocia]]
+[[Category:Turkey by Netha Hussain]]
+[[Category:Aerial views of Cappadocia]]

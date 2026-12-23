@@ -10,8 +10,8 @@ import Icon from '../ui/Icon'
 import RiderScene from './RiderScene'
 
 const FALLBACKS = [
-  'radial-gradient(90% 70% at 60% 20%, #6b4a2a 0%, #33241a 45%, #1a130e 100%)',
-  'radial-gradient(90% 70% at 60% 20%, #6b4a2e 0%, #33241a 45%, #17110d 100%)',
+  'radial-gradient(90% 70% at 60% 20%, #6b4a2a 0%, #4a3425 45%, #1a130e 100%)',
+  'radial-gradient(90% 70% at 60% 20%, #6b4a2e 0%, #4a3425 45%, #17110d 100%)',
   'radial-gradient(90% 70% at 60% 20%, #6b2a2e 0%, #2a1416 50%, #0a0505 100%)',
 ]
 // arch layout on the right: [position classes, parallax distance]
@@ -66,7 +66,7 @@ export default function AlbaniaHero() {
 
   return (
     <section ref={root} aria-labelledby="albania-title" className="relative isolate overflow-hidden pt-28 sm:pt-32 lg:pt-36">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_75%_35%,rgb(200_150_62/0.22),transparent_70%),radial-gradient(45%_45%_at_0%_70%,rgb(51_36_26/0.6),transparent_70%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_75%_35%,rgb(200_150_62/0.22),transparent_70%),radial-gradient(45%_45%_at_0%_70%,rgb(74_52_37/0.6),transparent_70%)]" />
       <div className="pattern-overlay absolute inset-0 -z-10 opacity-[0.04]" />
 
       <div className="mx-auto grid w-full max-w-[1320px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">

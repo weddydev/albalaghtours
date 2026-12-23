@@ -1,0 +1,38 @@
+IMAGE LICENCE RECORD
+====================
+Used on this website as : /images/free/santorini.webp (resized and cropped)
+Shows                   : Terrace over the sea, Santorini, Greece
+Original title          : Island Greece Santorini Flowers Blue Travel Sea.jpg
+Author                  : contact1435
+Licence                 : CC0 1.0 (public domain dedication)
+Licence text            : https://creativecommons.org/publicdomain/zero/1.0/
+Source page             : https://commons.wikimedia.org/wiki/File:Island_Greece_Santorini_Flowers_Blue_Travel_Sea.jpg
+Permanent version       : https://commons.wikimedia.org/w/index.php?oldid=1181313161
+First published on      : Pixabay, under CC0 (confirmed by a Commons reviewer, 2019)
+Uploaded to Commons     : 2018-07-22T07:42:46Z
+Original file           : https://upload.wikimedia.org/wikipedia/commons/d/db/Island_Greece_Santorini_Flowers_Blue_Travel_Sea.jpg
+Original size           : 3264 x 2448 px, 2021947 bytes
+SHA-1 of the original   : 04097ca4b562209eb8735775c5ff63b730758f79
+Licence checked on      : 2026-12-23
+
+COPY OF THE SOURCE PAGE TEXT (revision 1181313161, 2026-03-15T04:06:25Z)
+----------------------------------------------------------------------
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Santorini}}
+|date=2015-07-22 09:47:37
+|source=https://pixabay.com/en/island-greece-santorini-flowers-2139457/ {{Wayback|url=https%3A//pixabay.com/en/island-greece-santorini-flowers-2139457/|date=20180722074313}}
+|author=contact1435
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{Pixabay|2139457|status=confirmed|reviewer=Leoboudv|date=2019-02-18}}
+
+[[Category:Roofs in Santorini]]
+[[Category:Roof terraces in Greece]]
+[[Category:Unidentified Bougainvillea]]
+[[Category:Flora of Santorini]]
+[[Category:2015 in Santorini]]
+[[Category:Greece photographs taken on 2015-07-22]]

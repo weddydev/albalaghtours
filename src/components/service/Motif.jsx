@@ -105,7 +105,7 @@ const ART = {
       <rect x="10" y="14" width="44" height="40" rx="4" />
       <path d="M10 24h44M22 8v10M42 8v10" />
       <g className="m-b" style={{ transformOrigin: '32px 24px' }}>
-        <rect x="14" y="27" width="36" height="23" rx="2" fill="#271a13" />
+        <rect x="14" y="27" width="36" height="23" rx="2" fill="#3a281c" />
         <path d="M20 34h6M30 34h6M40 34h4M20 42h6M30 42h6" strokeOpacity="0.7" />
       </g>
       <circle className="m-a" cx="42" cy="42" r="3.4" fill="#d9a84e" stroke="none" />

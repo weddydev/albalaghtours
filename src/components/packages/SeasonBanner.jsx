@@ -91,7 +91,7 @@ export default function SeasonBanner() {
               ))}
               <path className="sb-moon-fill" d="M222 52a78 78 0 1 0 76 108 62 62 0 1 1-76-108z" fill="#c8963e" fillOpacity="0.16" />
               <path className="sb-moon-line" d="M222 52a78 78 0 1 0 76 108 62 62 0 1 1-76-108z" fill="none" stroke="#e6c285" strokeWidth="2" />
-              <g fill="#1f1510" stroke="#c8963e" strokeOpacity="0.5">
+              <g fill="#2e2017" stroke="#c8963e" strokeOpacity="0.5">
                 <path d="M120 260v-50c0-22 20-34 40-46 20 12 40 24 40 46v50z" />
                 <rect x="96" y="176" width="10" height="84" />
                 <rect x="214" y="176" width="10" height="84" />

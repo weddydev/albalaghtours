@@ -1,0 +1,35 @@
+IMAGE LICENCE RECORD
+====================
+Used on this website as : /images/free/singapore.webp (resized and cropped)
+Shows                   : Singapore skyline
+Original title          : Skyline of Singapore Central Business District 20250903.jpg
+Author                  : DvTor8303
+Licence                 : CC0 1.0 (public domain dedication)
+Licence text            : https://creativecommons.org/publicdomain/zero/1.0/
+Source page             : https://commons.wikimedia.org/wiki/File:Skyline_of_Singapore_Central_Business_District_20250903.jpg
+Permanent version       : https://commons.wikimedia.org/w/index.php?oldid=1184549267
+Uploaded to Commons     : 2025-09-15T14:56:35Z
+Original file           : https://upload.wikimedia.org/wikipedia/commons/b/b6/Skyline_of_Singapore_Central_Business_District_20250903.jpg
+Original size           : 8141 x 3271 px, 5477905 bytes
+SHA-1 of the original   : 8647006ad3410fffe9160301d0f4fa7a6668777c
+Licence checked on      : 2026-12-23
+
+COPY OF THE SOURCE PAGE TEXT (revision 1184549267, 2026-03-21T13:19:58Z)
+----------------------------------------------------------------------
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Skyline of Singapore Central Business District taken from Marina Bay Waterfront Promenade on 03.09.2025}}
+|date=2025-09-03 14:37:48
+|source={{own}}
+|author=[[User:DvTor8303|DvTor8303]]
+|permission=
+|other versions=
+}}
+{{Location|1.283919|103.853983}}
+
+=={{int:license-header}}==
+{{self|cc-zero}}
+
+[[Category:Skylines of the Central Business District, Singapore]]
+[[Category:Central Business District, Singapore]]
+[[Category:Views from Marina Bay Sands]]
